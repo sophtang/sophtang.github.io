@@ -9,6 +9,14 @@
   paper: https://www.alphaxiv.org/abs/2611.continuous-diffusion-flow-language-models
   featured: true
 
+- title: Probing the Biomolecular Design Space
+  abbr: Review
+  meta: Current Opinion in Structural Biology 2026
+  description: A review of generative biomolecular design through an algorithmic lens, from flow, diffusion, and discrete generators to trajectory steering and distribution shaping, with an <em>interactive</em> map and paper list spanning small molecules, mRNA, peptides, and proteins.
+  image: cosb.png
+  url: https://generative-biomolecular-design.github.io/
+  paper: https://doi.org/10.1016/j.sbi.2026.103428
+
 - title: Discrete Beckmann Transport Models
   abbr: DBTM
   meta: Preprint 2026
@@ -51,6 +59,14 @@
   url: https://sophtang.github.io/foundations-of-sbm/
   paper: https://arxiv.org/abs/2603.18992
   featured: true
+
+- title: Entangled Schrödinger Bridge Matching
+  abbr: EntangledSBM
+  meta: NeurIPS 2026
+  description: Schrödinger bridges for interacting particles, where each particle's bias force depends on the positions and velocities of <em>all</em> other particles, applied to drug-perturbed cell populations, β-cell differentiation, and all-atom protein folding paths.
+  image: entangled.mp4
+  url: https://sophtang.github.io/entangledsbm/
+  paper: https://arxiv.org/abs/2511.07406
 
 - title: Branched Schrödinger Bridge Matching
   abbr: BranchSBM

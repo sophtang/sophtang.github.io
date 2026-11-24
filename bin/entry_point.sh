@@ -8,9 +8,7 @@ CONFIG_FILE=_config.yml
 # Function to manage Gemfile.lock
 manage_gemfile_lock() {
     git config --global --add safe.directory '*'
-    # Regenerate lockfile against the gems actually installed in this image
-    # to avoid platform/version mismatches (e.g. aarch64-linux vs aarch64-linux-gnu).
-    rm -f Gemfile.lock
+    # install the exact versions pinned in the tracked lockfile so local builds match deploys
     bundle install
 }
 
