@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<!-- Primary Meta Tags -->
+<meta content="Entangled Schrödinger Bridge Matching - Tang, Zhang, Chatterjee" name="title"/>
+<meta content="Entangled Schrödinger Bridge Matching (EntangledSBM) learns the first- and second-order stochastic dynamics of interacting multi-particle systems, where each particle's bias force depends dynamically on the positions and velocities of all other particles. Applied to drug-perturbed cell populations, pancreatic β-cell differentiation, and all-atom transition path sampling of fast-folding proteins." name="description"/>
+<meta content="Schrödinger bridge, bridge matching, stochastic optimal control, interacting particle systems, Langevin dynamics, transition path sampling, molecular dynamics, protein folding, cell perturbation, single-cell, cross-entropy, off-policy learning, machine learning" name="keywords"/>
+<meta content="Sophia Tang, Yinuo Zhang, Pranam Chatterjee" name="author"/>
+<meta content="index, follow" name="robots"/>
+<meta content="English" name="language"/>
+<!-- Open Graph / Facebook -->
+<meta content="article" property="og:type"/>
+<meta content="Entangled Schrödinger Bridge Matching" property="og:title"/>
+<meta content="EntangledSBM learns entangled bias forces that couple particle positions and velocities, simulating interacting cell populations and all-atom protein transition paths. NeurIPS 2026." property="og:description"/>
+<meta content="https://sophtang.github.io/entangledsbm/" property="og:url"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Entangled Schrödinger Bridge Matching" property="og:image:alt"/>
+<meta content="Sophia Tang" property="article:author"/>
+<meta content="Schrödinger bridge" property="article:tag"/>
+<meta content="interacting particle systems" property="article:tag"/>
+<!-- Academic/Research Specific -->
+<meta content="Entangled Schrödinger Bridge Matching" name="citation_title"/>
+<meta content="Tang, Sophia" name="citation_author"/>
+<meta content="Zhang, Yinuo" name="citation_author"/>
+<meta content="Chatterjee, Pranam" name="citation_author"/>
+<meta content="2026" name="citation_publication_date"/>
+<meta content="Advances in Neural Information Processing Systems" name="citation_conference_title"/>
+<!-- Additional SEO -->
+<meta content="#6B67EE" name="theme-color"/>
+<meta content="#6B67EE" name="msapplication-TileColor"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<!-- Preconnect for performance -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://ajax.googleapis.com" rel="preconnect"/>
+<link href="https://cdn.jsdelivr.net" rel="preconnect"/>
+<title>Entangled Schrödinger Bridge Matching</title>
+<!-- Favicon and App Icons -->
+<link href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;⚛️&lt;/text&gt;&lt;/svg&gt;" rel="icon"/>
+<link href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;⚛️&lt;/text&gt;&lt;/svg&gt;" rel="apple-touch-icon"/>
+<!-- Critical CSS - Load synchronously -->
+<link href="static/css/bulma.min.css" rel="stylesheet"/>
+<link href="static/css/index.css" rel="stylesheet"/>
+<!-- Non-critical CSS - Load asynchronously -->
+<link as="style" href="static/css/bulma-carousel.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
+<link as="style" href="static/css/bulma-slider.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
+<link as="style" href="static/css/fontawesome.all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
+<link as="style" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
+<!-- Fallback for browsers that don't support preload -->
+<noscript>
+<link href="static/css/bulma-carousel.min.css" rel="stylesheet"/>
+<link href="static/css/bulma-slider.min.css" rel="stylesheet"/>
+<link href="static/css/fontawesome.all.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet"/>
+</noscript>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- KaTeX for math equations -->
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<!-- Defer non-critical JavaScript -->
+<script defer="" src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script defer="" src="static/js/fontawesome.all.min.js"></script>
+<script defer="" src="static/js/bulma-carousel.min.js"></script>
+<script defer="" src="static/js/bulma-slider.min.js"></script>
+<script defer="" src="static/js/index.js"></script>
+<!-- Structured Data for Academic Papers -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Entangled Schrödinger Bridge Matching",
+  "description": "Entangled Schrödinger Bridge Matching (EntangledSBM) learns the first- and second-order stochastic dynamics of interacting multi-particle systems, where the direction and magnitude of each particle's path depend dynamically on the paths of the other particles.",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Sophia Tang",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "University of Pennsylvania"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Yinuo Zhang",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "University of Pennsylvania"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Pranam Chatterjee",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "University of Pennsylvania"
+      }
+    }
+  ],
+  "url": "https://arxiv.org/abs/2511.07406",
+  "image": "static/images/fig1-overview.png",
+  "keywords": [
+    "Schrödinger bridge",
+    "stochastic optimal control",
+    "interacting particle systems",
+    "Langevin dynamics",
+    "transition path sampling",
+    "protein folding",
+    "cell perturbation",
+    "off-policy learning"
+  ],
+  "isAccessibleForFree": true,
+  "sameAs": "https://www.alphaxiv.org/abs/2511.07406"
+}
+</script>
+<meta content="2511.07406" name="citation_arxiv_id"/><meta content="https://arxiv.org/pdf/2511.07406" name="citation_pdf_url"/></head>
+<body>
+<!-- Scroll Progress Bar -->
+<div class="scroll-progress" id="scrollProg"></div>
+<!-- Scroll to Top Button -->
+<button aria-label="Scroll to top" class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top">
+<i class="fas fa-chevron-up"></i>
+</button>
+<main id="main-content">
+<!-- Hero / Title -->
+<section class="hero">
+<div class="hero-body">
+<div class="container is-max-desktop">
+<div class="columns is-centered">
+<div class="column has-text-centered">
+<h1 class="title is-1 publication-title hero-fade hero-fade-1">Entangled Schrödinger Bridge Matching</h1>
+<h2 class="subtitle is-4 publication-subtitle hero-fade hero-fade-1">NeurIPS 2026</h2>
+<div class="is-size-5 publication-authors hero-fade hero-fade-2">
+<span class="author-block">
+<a href="http://sophtang.github.io/" title="Sophia Tang’s personal website">Sophia Tang</a><sup>1</sup>,</span>
+<span class="author-block">
+<a href="#" title="Link coming soon">Yinuo Zhang</a><sup>2</sup>,</span>
+<span class="author-block">
+<a href="#" title="Link coming soon">Pranam Chatterjee</a><sup>1,2</sup>
+</span>
+</div>
+<div class="is-size-5 publication-authors hero-fade hero-fade-3">
+<span class="author-block"><sup>1</sup>Department of Computer and Information Science, University of Pennsylvania</span>
+<br/>
+<span class="author-block"><sup>2</sup>Department of Bioengineering, University of Pennsylvania</span>
+</div>
+<div class="column has-text-centered hero-fade hero-fade-4">
+<div class="publication-links">
+<span class="link-block">
+<a class="external-link button is-normal is-rounded is-dark" href="https://arxiv.org/pdf/2511.07406" rel="noopener noreferrer" target="_blank" title="Read the paper PDF on arXiv">
+<span class="icon"><i class="fas fa-file-pdf"></i></span>
+<span>Paper</span>
+</a>
+</span>
+<span class="link-block">
+<a class="external-link button is-normal is-rounded is-dark" href="https://github.com/sophtang/EntangledSBM" rel="noopener noreferrer" target="_blank" title="View the EntangledSBM code on GitHub">
+<span class="icon"><i class="fab fa-github"></i></span>
+<span>Code</span>
+</a>
+</span>
+<span class="link-block">
+<a class="external-link button is-normal is-rounded is-dark" href="https://www.alphaxiv.org/abs/2511.07406" rel="noopener noreferrer" target="_blank" title="Read the abstract on alphaXiv">
+<span class="icon"><i class="fas fa-file-alt"></i></span>
+<span>alphaXiv</span>
+</a>
+</span>
+<!-- BibTeX: jumps to the citation block at the bottom of the page -->
+<span class="link-block">
+<a class="external-link button is-normal is-rounded is-dark" href="#BibTeX" title="Jump to the BibTeX citation">
+<span class="icon"><i class="fas fa-quote-left"></i></span>
+<span>BibTeX</span>
+</a>
+</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="hero teaser">
+<div class="container is-max-desktop">
+<div class="hero-body has-text-centered hero-fade hero-fade-5">
+<video aria-label="Entangled Schrödinger Bridge Matching overview animation" autoplay="" class="cover-video" controls="" loop="" muted="" playsinline="" poster="static/images/fig1-overview.png" preload="metadata">
+<source src="static/images/entangled-sbm-4k.mp4" type="video/mp4"/>
+    Your browser does not support embedded video.
+    <a href="static/images/entangled-sbm-4k.mp4">Download the overview video</a>.
+   </video>
+</div>
+</div>
+</section>
+<nav aria-label="Page sections" class="section-nav">
+<a href="#problem">Problem</a>
+<a href="#bias-force">Bias force</a>
+<a href="#objective">Objective</a>
+<a href="#cells">Cell perturbation</a>
+<a href="#beta-cell">β-cell</a>
+<a href="#tps">Protein folding</a>
+</nav>
+<div class="container is-max-desktop abstract-details">
+<details class="paper-details">
+<summary>
+   Read the abstract
+  </summary>
+<div class="details-body">
+<p>
+    Simulating trajectories of multi-particle systems on complex energy landscapes is a central task in molecular dynamics (MD) and drug discovery, but remains challenging at scale due to computationally expensive and long simulations. Previous approaches leverage techniques such as flow or Schrödinger bridge matching to implicitly learn joint trajectories from data snapshots. However, many systems, including biomolecular systems and heterogeneous cell populations, undergo <em>dynamic</em> interactions that evolve over their trajectory and cannot be captured through static snapshots. To close this gap, we introduce <strong>Entangled Schrödinger Bridge Matching (EntangledSBM)</strong>, a framework that learns the first- and second-order stochastic dynamics of interacting, multi-particle systems where the direction and magnitude of each particle's path depend dynamically on the paths of the other particles. We define the Entangled Schrödinger Bridge (EntangledSB) problem as solving a coupled system of bias forces that <em>entangle</em> particle velocities. We show that our framework accurately simulates heterogeneous cell populations under perturbations and rare transitions in high-dimensional biomolecular systems.
+   </p>
+</div>
+</details>
+</div>
+<section class="section hero is-light" id="problem">
+<div class="container is-max-desktop content">
+<h2 class="title is-3 has-text-centered">
+   Interacting particles, entangled paths
+  </h2>
+<p>
+   Schrödinger bridge matching learns trajectories between an initial distribution $\pi_\mathcal{A}$ and a target $\pi_\mathcal{B}$ from static snapshots. Most frameworks treat particles as independent, or assume a mean field where each particle feels only the averaged effect of the others. That breaks down for heterogeneous systems such as folding proteins and perturbed cell populations, where each particle's motion depends on the evolving configuration of the rest.
+  </p>
+<p>
+   EntangledSBM adds a bias force $\boldsymbol{b}^i(\boldsymbol{R}_t,\boldsymbol{V}_t)$ to each particle that depends on the positions <em>and</em> velocities of every particle in the system, on top of second-order Langevin dynamics:
+  </p>
+<div class="math-box">
+   $$d\boldsymbol{r}_t^i=\boldsymbol{v}_t^i\,dt,\qquad d\boldsymbol{v}^i_t=\frac{-\nabla_{\boldsymbol{r}_t^i}U(\boldsymbol{R}_t)+\boldsymbol{b}^i(\boldsymbol{R}_t,\boldsymbol{V}_t)}{m_i}\,dt-\gamma\boldsymbol{v}_t^i\,dt+\sqrt{\tfrac{2\gamma k_B\tau}{m_i}}\,d\boldsymbol{W}^i_t$$
+  </div>
+<figure class="paper-figure">
+<img alt="Overview of Entangled Schrödinger Bridge Matching: an entangled bias force couples the velocities of interacting particles" decoding="async" height="857" loading="lazy" src="static/images/fig1-overview.png" width="2400"/>
+<figcaption>
+<strong>
+     Entangled Schrödinger Bridge Matching.
+    </strong>
+    Each particle's velocity depends dynamically on the velocities of the other particles. EntangledSBM parameterizes an entangled bias force that captures these interactions.
+   </figcaption>
+</figure>
+<p>
+   The <strong>Entangled Schrödinger Bridge problem</strong> seeks the set of bias forces whose path measure is closest to the optimal bridge $\mathbb{P}^\star\propto\mathbb{P}^0\,\pi_\mathcal{B}$. It can be solved as a stochastic optimal control problem with a terminal reward $r(\boldsymbol{X}_T)=\log\pi_\mathcal{B}(\boldsymbol{R}_T)$:
+  </p>
+<div class="math-box">
+   $$\boldsymbol{b}^\star=\arg\min_{\boldsymbol{b}_\theta}\;\mathbb{E}_{\boldsymbol{X}_{0:T}\sim\mathbb{P}^{b_\theta}}\left[\int_0^T\tfrac{1}{2}\|\boldsymbol{b}_\theta(\boldsymbol{R}_t,\boldsymbol{V}_t)\|^2\,dt-r(\boldsymbol{X}_T)\right]$$
+  </div>
+<div class="story-takeaway">
+   The bias force is learned over the joint phase space of all particles, so interactions that evolve along the trajectory are captured directly rather than averaged away.
+  </div>
+</div>
+</section>
+<section class="section" id="bias-force">
+<div class="container is-max-desktop content">
+<h2 class="title is-3 has-text-centered">
+   A bias force that never moves away from the target
+  </h2>
+<p>
+   Let $\hat{\boldsymbol{s}}_i$ be the unit direction of $\nabla_{\boldsymbol{r}^i_t}\log\pi_\mathcal{B}$. EntangledSBM splits each particle's bias force into a non-negative component along the target direction and a free component orthogonal to it:
+  </p>
+<div class="math-box">
+   $$\boldsymbol{b}_\theta^i(\boldsymbol{R}_t,\boldsymbol{V}_t)=\underbrace{\alpha^i_\theta(\boldsymbol{R}_t,\boldsymbol{V}_t)\,\hat{\boldsymbol{s}}_i}_{\text{parallel},\;\alpha\geq 0}+\underbrace{\big(\boldsymbol{I}-\hat{\boldsymbol{s}}_i\hat{\boldsymbol{s}}_i^\top\big)\boldsymbol{h}^i_\theta(\boldsymbol{R}_t,\boldsymbol{V}_t)}_{\text{orthogonal}}$$
+  </div>
+<p>
+   The parallel term guarantees that, for a small enough step, the distance to some target state is non-increasing. The orthogonal term lets particles move sideways to avoid infeasible regions or produce collective, rotational motion, instead of being pulled straight toward a fixed endpoint.
+  </p>
+<ol class="refinement-steps">
+<li>
+<strong>Embed</strong>
+<span>Each particle is a token with features $(\boldsymbol{r}^i_t,\boldsymbol{v}^i_t)$.</span>
+</li>
+<li>
+<strong>Condition</strong>
+<span>Add the direction and distance to the target $\boldsymbol{R}_\mathcal{B}$.</span>
+</li>
+<li>
+<strong>Attend</strong>
+<span>A Transformer propagates information across all particle pairs.</span>
+</li>
+<li>
+<strong>Project</strong>
+<span>Output $\alpha^i_\theta$ and $\boldsymbol{h}^i_\theta$ to form the bias force.</span>
+</li>
+</ol>
+<p>
+   Because the target enters as an input, the same trained model can be pointed at <strong>unseen target distributions at inference</strong> without retraining. For molecular systems, positions are Kabsch-aligned to the target so the model is invariant to the coordinate frame. No handcrafted collective variables are required.
+  </p>
+</div>
+</section>
+<section class="section hero is-light" id="objective">
+<div class="container is-max-desktop content">
+<h2 class="title is-3 has-text-centered">
+   Off-policy learning with a convex cross-entropy objective
+  </h2>
+<p>
+   The log-variance divergence used by prior path samplers has the right optimum but is non-convex in $\mathbb{P}^{b_\theta}$. EntangledSBM instead minimizes a cross-entropy to the optimal bridge, which is <strong>convex in the biased path measure with a unique minimizer</strong> $\boldsymbol{b}^\star$:
+  </p>
+<div class="math-box">
+   $$\mathcal{L}_{\text{CE}}(\theta)=D_{\text{KL}}\big(\mathbb{P}^\star\,\|\,\mathbb{P}^{b_\theta}\big)=\mathbb{E}_{\mathbb{P}^{\bar{b}}}\left[w^\star(\boldsymbol{X}_{0:T})\log\frac{\mathrm{d}\mathbb{P}^\star}{\mathrm{d}\mathbb{P}^{b_\theta}}\right],\qquad w^\star=\frac{\mathrm{d}\mathbb{P}^\star}{\mathrm{d}\mathbb{P}^{\bar{b}}}$$
+  </div>
+<p>
+   Trajectories are simulated with the previous iterate $\bar{\boldsymbol{b}}=\texttt{stopgrad}(\boldsymbol{b}_\theta)$ and reweighted by $w^\star$, estimated as a batch softmax over $r(\boldsymbol{X}_T)+\log p^0-\log p^{\bar b}$. Storing trajectories and their weights in a replay buffer lets each simulation be reused across many gradient steps.
+  </p>
+<details class="paper-details">
+<summary>
+    Discrete-time objective and training algorithm
+   </summary>
+<div class="details-body">
+<p>
+     On a discretized trajectory $\boldsymbol{X}_{0:K}$ with step $\Delta t$, the objective simplifies to
+    </p>
+<div class="math-box">
+     $$\hat{\mathcal{L}}_{\text{CE}}(\theta)=\mathbb{E}_{\boldsymbol{X}_{0:K}\sim\mathbb{P}^{\bar{b}}}\left[w^\star(\boldsymbol{X}_{0:K})\log\left(\frac{p^0(\boldsymbol{X}_{0:K})\exp(r(\boldsymbol{X}_K))}{p^{b_\theta}(\boldsymbol{X}_{0:K})}\right)\right]$$
+    </div>
+<div class="algorithm">
+<h3 class="algo-title">
+      Algorithm 1 · Entangled Schrödinger Bridge Matching
+     </h3>
+<p class="algo-inputs">
+<strong>
+       Input:
+      </strong>
+      bias network $\boldsymbol{b}_\theta(\boldsymbol{R}_t,\boldsymbol{V}_t)$, initial and target distributions $\pi_\mathcal{A},\pi_\mathcal{B}$, energy $U(\boldsymbol{R}_t)$.
+     </p>
+<ol>
+<li>
+       Sample initial positions $\boldsymbol{R}_0\sim\pi_\mathcal{A}$.
+      </li>
+<li>
+       For each step, evaluate the velocities $\boldsymbol{V}_t$ and compute the entangled bias force $\boldsymbol{b}_\theta(\boldsymbol{R}_t,\boldsymbol{V}_t)$.
+      </li>
+<li>
+       Take a Langevin step of size $\Delta t$, tracking the log-probabilities under the base and biased dynamics.
+      </li>
+<li>
+       Compute the terminal reward $r(\boldsymbol{X}_T)$ and importance weights, and add the trajectories to the replay buffer.
+      </li>
+<li class="algo-highlight">
+       Sample trajectories from the buffer and update $\theta$ with $\nabla_\theta\hat{\mathcal{L}}_{\text{CE}}$.
+      </li>
+<li>
+       Repeat until convergence.
+      </li>
+</ol>
+</div>
+</div>
+</details>
+</div>
+</section>
+<section class="section" id="cells">
+<div class="container is-max-desktop content">
+<h2 class="title is-3 has-text-centered">
+   Cell dynamics under drug perturbation
+  </h2>
+<p>
+   Cell populations shift state under drug perturbation through signaling interactions between cells. Using Clonidine and Trametinib perturbations from Tahoe-100M, we split the perturbed cells into disjoint clusters, train on one, and hold out the rest. The held-out clusters lie on the same gene-expression manifold, so this tests in-manifold generalization rather than generalization to unseen perturbations. The bias force steers batches of $n=16$ cells over 100 steps.
+  </p>
+<figure class="paper-figure">
+<img alt="Clonidine and Trametinib datasets in the top two PCs, showing control cells, the training cluster, and held-out clusters" decoding="async" height="913" loading="lazy" src="static/images/tahoe-datasets.png" width="2400"/>
+<figcaption>
+<strong>
+     Training and held-out targets.
+    </strong>
+    (A) Clonidine: control cells, the perturbed training cluster, and one held-out cluster. (B) Trametinib: control cells, the training cluster, and two held-out clusters.
+   </figcaption>
+</figure>
+<p>
+   Base dynamics stay in the initial high-density region. EntangledSBM reaches the perturbed target and <strong>generalizes to unseen perturbed clusters</strong> by conditioning on the target. Removing velocity conditioning degrades reconstruction on every metric, most of all on unseen targets. The log-variance objective reaches a lower terminal error but produces near-straight, abrupt paths, while the cross-entropy objective traces smooth paths along the data manifold.
+  </p>
+<figure class="paper-figure">
+<img alt="Simulated Clonidine cell cluster trajectories at 50, 100, and 150 PCs to the trained and unseen targets" decoding="async" height="1070" loading="lazy" src="static/images/fig-clonidine-full.png" width="2400"/>
+<figcaption>
+<strong>
+     Clonidine.
+    </strong>
+    Trajectories from $t=0$ (navy) to $t=T$ at 50 PCs (A, B), 100 PCs (C, D), and 150 PCs (E, F), to the trained target (A, C, E) and the unseen target (B, D, F). Rows compare no velocity conditioning, the log-variance objective, and the cross-entropy objective.
+   </figcaption>
+</figure>
+<div aria-label="Clonidine perturbation results" class="results-table-wrap" role="region" tabindex="0">
+<table class="results-table">
+<caption>
+     Clonidine · distance to target after 100 steps
+    </caption>
+<thead>
+<tr>
+<th rowspan="2" scope="col">Method</th>
+<th rowspan="2" scope="col">PCs</th>
+<th class="nfe-group" colspan="3" scope="colgroup">Trained target</th>
+<th class="nfe-group" colspan="3" scope="colgroup">Unseen target</th>
+</tr>
+<tr>
+<th class="metric-start" scope="col">RBF-MMD ↓</th>
+<th scope="col">$\mathcal{W}_1$ ↓</th>
+<th scope="col">$\mathcal{W}_2$ ↓</th>
+<th class="metric-start" scope="col">RBF-MMD ↓</th>
+<th scope="col">$\mathcal{W}_1$ ↓</th>
+<th scope="col">$\mathcal{W}_2$ ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr class="group-start">
+<th scope="row">Base dynamics</th>
+<td>50</td>
+<td class="metric-start">0.677</td><td>5.947</td><td>6.015</td>
+<td class="metric-start">0.784</td><td>8.217</td><td>8.384</td>
+</tr>
+<tr class="group-start">
+<th scope="row">w/o velocity</th>
+<td>50</td>
+<td class="metric-start">0.440</td><td>1.741</td><td>1.857</td>
+<td class="metric-start">0.478</td><td>2.907</td><td>3.022</td>
+</tr>
+<tr>
+<th scope="row">w/o velocity</th>
+<td>100</td>
+<td class="metric-start">0.494</td><td>2.315</td><td>2.423</td>
+<td class="metric-start">0.539</td><td>4.110</td><td>4.249</td>
+</tr>
+<tr>
+<th scope="row">w/o velocity</th>
+<td>150</td>
+<td class="metric-start">0.510</td><td>2.497</td><td>2.620</td>
+<td class="metric-start">0.560</td><td>4.573</td><td>4.716</td>
+</tr>
+<tr class="group-start dbtm-row">
+<th scope="row">EntangledSBM</th>
+<td>50</td>
+<td class="metric-start"><strong>0.401</strong></td><td><strong>0.342</strong></td><td><strong>0.400</strong></td>
+<td class="metric-start"><strong>0.419</strong></td><td><strong>0.538</strong></td><td><strong>0.705</strong></td>
+</tr>
+<tr class="dbtm-row">
+<th scope="row">EntangledSBM</th>
+<td>100</td>
+<td class="metric-start"><strong>0.455</strong></td><td><strong>0.953</strong></td><td><strong>1.015</strong></td>
+<td class="metric-start"><strong>0.500</strong></td><td><strong>0.899</strong></td><td><strong>1.055</strong></td>
+</tr>
+<tr class="dbtm-row">
+<th scope="row">EntangledSBM</th>
+<td>150</td>
+<td class="metric-start"><strong>0.478</strong></td><td><strong>0.753</strong></td><td><strong>0.826</strong></td>
+<td class="metric-start"><strong>0.506</strong></td><td><strong>0.700</strong></td><td><strong>0.811</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="paper-note">
+   RBF-MMD over all PCs; $\mathcal{W}_1$ and $\mathcal{W}_2$ over the top two PCs. Means over 5 independent simulations; standard deviations are at most 0.03 and are reported in the paper. EntangledSBM rows use the cross-entropy objective.
+  </p>
+<h3 class="title is-4">
+   Trametinib
+  </h3>
+<p>
+   Trametinib induces three distinct perturbed populations. Trained on only one, EntangledSBM reconstructs the other two <strong>without retraining</strong> and substantially outperforms the variant without velocity conditioning.
+  </p>
+<figure class="paper-figure">
+<img alt="Simulated Trametinib cell cluster trajectories with base dynamics, no velocity conditioning, log-variance, and cross-entropy objectives" decoding="async" height="1572" loading="lazy" src="static/images/fig-trametinib-full.png" width="2400"/>
+<figcaption>
+<strong>
+     Trametinib, 50 PCs.
+    </strong>
+    (A) Base dynamics. Learned bias forces trained (B) without velocity conditioning, (C) with the log-variance objective, and (D) with the cross-entropy objective, simulated to the trained target and two unseen targets.
+   </figcaption>
+</figure>
+<div aria-label="Trametinib perturbation results" class="results-table-wrap" role="region" tabindex="0">
+<table class="results-table">
+<caption>
+     Trametinib · distance to target after 100 steps (50 PCs)
+    </caption>
+<thead>
+<tr>
+<th rowspan="2" scope="col">Method</th>
+<th class="nfe-group" colspan="3" scope="colgroup">Trained target</th>
+<th class="nfe-group" colspan="3" scope="colgroup">Unseen target 1</th>
+<th class="nfe-group" colspan="3" scope="colgroup">Unseen target 2</th>
+</tr>
+<tr>
+<th class="metric-start" scope="col">MMD ↓</th>
+<th scope="col">$\mathcal{W}_1$ ↓</th>
+<th scope="col">$\mathcal{W}_2$ ↓</th>
+<th class="metric-start" scope="col">MMD ↓</th>
+<th scope="col">$\mathcal{W}_1$ ↓</th>
+<th scope="col">$\mathcal{W}_2$ ↓</th>
+<th class="metric-start" scope="col">MMD ↓</th>
+<th scope="col">$\mathcal{W}_1$ ↓</th>
+<th scope="col">$\mathcal{W}_2$ ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Base dynamics</th>
+<td class="metric-start">0.938</td><td>7.637</td><td>7.653</td>
+<td class="metric-start">0.900</td><td>7.766</td><td>7.877</td>
+<td class="metric-start">0.754</td><td>1.201</td><td>1.455</td>
+</tr>
+<tr>
+<th scope="row">w/o velocity</th>
+<td class="metric-start">0.449</td><td>1.506</td><td>1.544</td>
+<td class="metric-start">0.476</td><td>2.116</td><td>2.197</td>
+<td class="metric-start">0.480</td><td>0.505</td><td>0.627</td>
+</tr>
+<tr class="dbtm-row">
+<th scope="row">EntangledSBM</th>
+<td class="metric-start"><strong>0.428</strong></td><td><strong>0.392</strong></td><td><strong>0.434</strong></td>
+<td class="metric-start"><strong>0.409</strong></td><td><strong>0.453</strong></td><td><strong>0.561</strong></td>
+<td class="metric-start"><strong>0.451</strong></td><td><strong>0.394</strong></td><td><strong>0.469</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="paper-note">
+   MMD is RBF-MMD over all PCs. Means over 5 independent simulations.
+  </p>
+</div>
+</section>
+<section class="section hero is-light" id="beta-cell">
+<div class="container is-max-desktop content">
+<h2 class="title is-3 has-text-centered">
+   Pancreatic β-cell differentiation
+  </h2>
+<p>
+   Reconstructing a differentiation trajectory from sparse snapshots tests whether a model captures the structure of cell-fate dynamics or only interpolates observed marginals. We compare against CytoBridge, a mean-field Schrödinger bridge, and DeepRUOT, an unbalanced optimal transport model. Both are trained on every intermediate snapshot $t\in\{1,\dots,6\}$. EntangledSBM sees <strong>only the initial and terminal distributions</strong> ($t=0$ and $t=7$) and must recover everything in between.
+  </p>
+<div class="headline-results">
+<div class="headline-result">
+<span class="result-value">
+     4.21
+    </span>
+<span>
+     EntangledSBM · $\mathcal{W}_1$ at $t=7$
+    </span>
+</div>
+<div class="headline-result">
+<span class="result-value">
+     7.83
+    </span>
+<span>
+     CytoBridge · $\mathcal{W}_1$ at $t=7$
+    </span>
+</div>
+</div>
+<p>
+   EntangledSBM is less accurate than the baselines at early time points ($t\le 5$). Despite weaker supervision, it is the most accurate at $t=6$ and $t=7$ and <strong>reduces terminal error by 46%</strong> relative to CytoBridge. The terminal state corresponds to mature β-cell commitment, where fine-grained cell–cell dependencies matter most and mean-field averaging falls short.
+  </p>
+<div aria-label="Pancreatic beta-cell differentiation results" class="results-table-wrap" role="region" tabindex="0">
+<table class="results-table">
+<caption>
+     β-cell differentiation · $\mathcal{W}_1$ at each time point (lower is better)
+    </caption>
+<thead>
+<tr>
+<th scope="col">Method</th>
+<th scope="col">$t=1$</th>
+<th scope="col">$t=2$</th>
+<th scope="col">$t=3$</th>
+<th scope="col">$t=4$</th>
+<th scope="col">$t=5$</th>
+<th scope="col">$t=6$</th>
+<th scope="col">$t=7$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">DeepRUOT<sup>†</sup></th>
+<td><strong>8.0447</strong></td><td>8.0773</td><td>7.6301</td><td><strong>8.0064</strong></td><td><strong>7.9018</strong></td><td>8.3977</td><td>7.8346</td>
+</tr>
+<tr>
+<th scope="row">CytoBridge<sup>†</sup></th>
+<td>8.0448</td><td><strong>8.0771</strong></td><td><strong>7.6299</strong></td><td>8.0066</td><td><strong>7.9018</strong></td><td>8.3974</td><td>7.8343</td>
+</tr>
+<tr>
+<th scope="row">EntangledSBM (LV)</th>
+<td>17.9857</td><td>16.0905</td><td>12.7845</td><td>11.1558</td><td>9.0821</td><td>8.3907</td><td>4.3539</td>
+</tr>
+<tr class="dbtm-row">
+<th scope="row">EntangledSBM (CE)</th>
+<td>13.2059</td><td>14.2824</td><td>12.8030</td><td>10.6162</td><td>8.8382</td><td><strong>8.1769</strong></td><td><strong>4.2109</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="paper-note">
+   † Trained on all intermediate snapshots; values from Zhang et al. (2025). EntangledSBM is trained on the endpoints only. Values shown to four decimals because the two baselines differ only at that precision. The cross-entropy objective also beats log-variance on 5 of the 6 intermediate marginals.
+  </p>
+</div>
+</section>
+<section class="section" id="tps">
+<div class="container is-max-desktop content">
+<h2 class="title is-3 has-text-centered">
+   All-atom transition paths for protein folding
+  </h2>
+<p>
+   Rare transitions across high energy barriers are expensive to reach with unbiased molecular dynamics. We simulate positions and velocities in OpenMM and learn a bias force that carries the system from an initial state to a target state, for Alanine Dipeptide (22 atoms) and three fast-folding proteins: <strong>Chignolin</strong> (138 atoms), <strong>Trp-cage</strong> (284 atoms), and <strong>BBA</strong> (504 atoms).
+  </p>
+<figure class="paper-figure">
+<img alt="Transition paths generated by EntangledSBM on energy landscapes for Alanine Dipeptide, Chignolin, Trp-cage, and BBA" decoding="async" height="650" loading="lazy" src="static/images/tps-full.png" width="2400"/>
+<figcaption>
+<strong>
+     Transition paths generated with EntangledSBM.
+    </strong>
+    Energy landscapes (navy: low, light purple: high) over backbone dihedrals $(\phi,\psi)$ for Alanine Dipeptide and the top two TICA components for the fast folders. Stars mark the start and target states; pink circles mark simulated endpoints.
+   </figcaption>
+</figure>
+<div class="headline-results">
+<div class="headline-result">
+<span class="result-value">
+     92.2
+     <span>
+      %
+     </span>
+</span>
+<span>
+     Alanine Dipeptide · target hit
+    </span>
+</div>
+<div class="headline-result">
+<span class="result-value">
+     96.9
+     <span>
+      %
+     </span>
+</span>
+<span>
+     BBA (504 atoms) · target hit
+    </span>
+</div>
+</div>
+<p>
+   On Alanine Dipeptide, EntangledSBM finds paths through <em>both</em> saddle points, recovering the two reaction channels, with the highest target hit percentage and lowest RMSD of all methods. On the fast folders, it achieves the <strong>best target hit percentage on every protein</strong>. The higher average transition-state energy reflects a larger and more diverse set of successful paths; the paper verifies that these are mechanistically distinct folding routes that remain physically feasible.
+  </p>
+<div aria-label="Transition path sampling results" class="results-table-wrap" role="region" tabindex="0">
+<table class="results-table">
+<caption>
+     Transition path sampling · 64 paths per method
+    </caption>
+<thead>
+<tr>
+<th rowspan="2" scope="col">Method</th>
+<th class="nfe-group" colspan="2" scope="colgroup">Alanine Dipeptide</th>
+<th class="nfe-group" colspan="2" scope="colgroup">Chignolin</th>
+<th class="nfe-group" colspan="2" scope="colgroup">Trp-cage</th>
+<th class="nfe-group" colspan="2" scope="colgroup">BBA</th>
+</tr>
+<tr>
+<th class="metric-start" scope="col">RMSD ↓</th>
+<th scope="col">THP ↑</th>
+<th class="metric-start" scope="col">RMSD ↓</th>
+<th scope="col">THP ↑</th>
+<th class="metric-start" scope="col">RMSD ↓</th>
+<th scope="col">THP ↑</th>
+<th class="metric-start" scope="col">RMSD ↓</th>
+<th scope="col">THP ↑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">UMD</th>
+<td class="metric-start">1.19</td><td>6.25</td>
+<td class="metric-start">7.23</td><td>1.56</td>
+<td class="metric-start">8.27</td><td>0.00</td>
+<td class="metric-start">10.81</td><td>0.00</td>
+</tr>
+<tr>
+<th scope="row">SMD (10K)</th>
+<td class="metric-start">0.86</td><td>7.81</td>
+<td class="metric-start">1.26</td><td>6.25</td>
+<td class="metric-start">1.68</td><td>3.12</td>
+<td class="metric-start">2.89</td><td>0.00</td>
+</tr>
+<tr>
+<th scope="row">SMD (20K)</th>
+<td class="metric-start">0.56</td><td>54.69</td>
+<td class="metric-start"><strong>0.85</strong></td><td>34.38</td>
+<td class="metric-start">1.20</td><td>42.19</td>
+<td class="metric-start">1.66</td><td>26.56</td>
+</tr>
+<tr>
+<th scope="row">PIPS (Force)</th>
+<td class="metric-start">0.66</td><td>43.75</td>
+<td class="metric-start">4.66</td><td>0.00</td>
+<td class="metric-start">7.47</td><td>0.00</td>
+<td class="metric-start">9.84</td><td>0.00</td>
+</tr>
+<tr>
+<th scope="row">TPS-DPS (Scalar)</th>
+<td class="metric-start">0.25</td><td>76.00</td>
+<td class="metric-start">1.17</td><td>59.38</td>
+<td class="metric-start"><strong>0.76</strong></td><td>81.25</td>
+<td class="metric-start">1.21</td><td>84.38</td>
+</tr>
+<tr class="group-start dbtm-row">
+<th scope="row">EntangledSBM</th>
+<td class="metric-start"><strong>0.18</strong></td><td><strong>92.19</strong></td>
+<td class="metric-start">0.92</td><td><strong>64.06</strong></td>
+<td class="metric-start">1.04</td><td><strong>82.81</strong></td>
+<td class="metric-start"><strong>0.84</strong></td><td><strong>96.88</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="paper-note">
+   RMSD is the Kabsch-aligned distance to the target in Å; THP is the target hit percentage. Baseline values are from Seong et al. (2025). Transition-state energies are reported in the paper.
+  </p>
+<details class="paper-details">
+<summary>
+    Energy landscapes
+   </summary>
+<div class="details-body">
+<figure class="paper-figure">
+<img alt="Potential energy landscapes for Alanine Dipeptide, Chignolin, Trp-cage, and BBA" decoding="async" height="601" loading="lazy" src="static/images/tps-energy.png" width="2400"/>
+<figcaption>
+<strong>
+       Energy landscapes.
+      </strong>
+      Potential energy over dihedral angles $(\phi,\psi)$ for Alanine Dipeptide and over the top two TICA components for the fast-folding proteins.
+     </figcaption>
+</figure>
+</div>
+</details>
+</div>
+</section>
+<!-- BibTeX -->
+<section class="section" id="BibTeX">
+<div class="container is-max-desktop content">
+<div class="bibtex-header">
+<h2 class="title">BibTeX</h2>
+<button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+<i class="fas fa-copy"></i>
+<span class="copy-text">Copy</span>
+</button>
+</div>
+<pre id="bibtex-code"><code>@inproceedings{tang2026entangled,
+  title={Entangled Schr{\"o}dinger Bridge Matching},
+  author={Sophia Tang and Yinuo Zhang and Pranam Chatterjee},
+  booktitle={Advances in Neural Information Processing Systems},
+  year={2026},
+  url={https://arxiv.org/abs/2511.07406}
+}</code></pre>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="container">
+<div class="columns is-centered">
+<div class="column is-8">
+<div class="content">
+<p class="has-text-centered">Entangled Schrödinger Bridge Matching  ·  University of Pennsylvania<br/>Template from <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" rel="noopener noreferrer" target="_blank">Academic Project Page</a></p>
+</div>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Scroll-triggered reveal animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // Scroll progress bar
+        const prog = document.getElementById('scrollProg');
+        window.addEventListener('scroll', () => {
+            const h = document.documentElement;
+            const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+            prog.style.width = pct + '%';
+        }, { passive: true });
+    });
+    </script>
+</body>
+</html>
