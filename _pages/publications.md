@@ -33,10 +33,12 @@ scholar:
 ---
 
 <p class="pub-intro">
-  Full list on <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}" target="_blank" rel="noopener">Google Scholar</a> ↗
+  Full list on <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}" target="_blank" rel="noopener">Google Scholar</a> ↗ or <a href="#timeline">View the paper timeline</a> →
 </p>
 
 <p class="pub-note">* Indicates equal contribution</p>
+
+{% include timeline_popup.liquid hash="timeline" label="Paper timeline" title="Paper Timeline" content="paper_timeline.liquid" scale=".tl-inner, .legend" max="0.7" %}
 
 <style>
 .pub-intro {

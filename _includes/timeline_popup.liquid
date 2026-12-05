@@ -1,0 +1,103 @@
+{% comment %}
+  a popup holding a timeline include, opened by any link to #{{ include.hash }}.
+  params: hash, content (include file), scale (css selector of the parts to shrink), max (largest zoom), title (optional)
+{% endcomment %}
+<div class="tl-dialog-wrap">
+<dialog class="tl-dialog" id="popup-{{ include.hash }}" aria-label="{{ include.label }}">
+  <div class="tl-dialog-head">
+    {% if include.title %}<h2>{{ include.title }}</h2>{% else %}<span></span>{% endif %}
+    <button type="button" class="tl-close" aria-label="Close">✕</button>
+  </div>
+  <div class="tl-dialog-body">{% include {{ include.content }} %}</div>
+</dialog>
+</div>
+
+<script>
+  (() => {
+    const hash = '#{{ include.hash }}';
+    const dialog = document.getElementById('popup-{{ include.hash }}');
+    const scaled = dialog.querySelectorAll('{{ include.scale }}');
+    const body = dialog.querySelector('.tl-dialog-body');
+    // shrink the timeline until it fits the window
+    function fit() {
+      if (!dialog.open) return;
+      for (const el of scaled) el.style.zoom = 1;
+      const cs = getComputedStyle(dialog);
+      const roomH = innerHeight - 32 - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - dialog.querySelector('.tl-dialog-head').offsetHeight - 16;
+      const roomW = innerWidth - 32 - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 4;
+      const k = Math.max(0.4, Math.min({{ include.max }}, roomH / body.offsetHeight, roomW / body.scrollWidth));
+      for (const el of scaled) el.style.zoom = k;
+    }
+    function open() {
+      if (!dialog.open) dialog.showModal();
+      fit();
+    }
+    // links to the hash open the popup, so it can be shared directly
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a || a.hash !== hash || a.pathname !== location.pathname) return;
+      e.preventDefault();
+      history.replaceState(null, '', hash);
+      open();
+    });
+    dialog.addEventListener('close', () => {
+      if (location.hash === hash) history.replaceState(null, '', location.pathname + location.search);
+    });
+    addEventListener('hashchange', () => { if (location.hash === hash) open(); });
+    if (location.hash === hash) open();
+    addEventListener('resize', fit);
+    // refit when late fonts, styles or images change the timeline's size
+    let last = 0;
+    new ResizeObserver(() => {
+      const h = Math.round(body.offsetHeight / (scaled[0].style.zoom || 1));
+      if (h !== last) { last = h; fit(); }
+    }).observe(body);
+    dialog.querySelector('.tl-close').addEventListener('click', () => dialog.close());
+    // clicking the backdrop closes it
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  })();
+</script>
+
+<style>
+.tl-dialog {
+  width: fit-content;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 2rem);
+  padding: 1rem 1.5rem 1.25rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 14px;
+  background: var(--global-bg-color);
+  color: var(--global-text-color);
+  box-shadow: 0 30px 80px rgba(20, 16, 60, 0.35);
+}
+
+.tl-dialog::backdrop {
+  background: rgba(20, 16, 50, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.tl-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tl-dialog-head h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.tl-close {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--global-text-color-light);
+  cursor: pointer;
+}
+
+.tl-close:hover {
+  color: var(--global-text-color);
+}
+</style>

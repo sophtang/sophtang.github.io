@@ -49,6 +49,8 @@ news: true
       {% include news.liquid limit=true %}
     {% endif %}
 
+    {% include timeline_popup.liquid hash="neurips2026" label="NeurIPS 2026 schedule" content="neurips_timeline.liquid" scale=".nt-inner" max="0.9" %}
+
     <!-- Selected papers -->
     {% if page.selected_papers %}
       <hr class="section-divider">

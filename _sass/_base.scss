@@ -65,12 +65,17 @@ a:not([class]):hover {
   text-decoration-color: currentColor;
 }
 
-// links in Updates stay underlined; the line strengthens on hover
+// news sits in a table, whose link rule would otherwise remove the underline
 .news a:not([class]) {
-  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  text-decoration-color: transparent;
+  transition: color 0.2s ease, text-decoration-color 0.25s ease;
 }
 
 .news a:not([class]):hover {
+  text-decoration-line: underline;
   text-decoration-color: currentColor;
 }
 

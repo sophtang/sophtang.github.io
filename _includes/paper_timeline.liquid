@@ -1,0 +1,270 @@
+<style>
+#paper-timeline{--ink:#1f1a66;--muted:#6d6889;--rule:#1f1a66;--col:178px;--gap:14px;--pad:12px;--axis-gap:16px;
+  font:15px/1.28 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;color:var(--ink);background:transparent;padding:8px 0}
+#paper-timeline .tl-inner,#paper-timeline .legend{zoom:.7}
+#paper-timeline *{box-sizing:border-box}
+#paper-timeline .tl-scroll{overflow-x:auto;padding-bottom:6px}
+#paper-timeline .tl-inner{width:max-content}
+#paper-timeline .lane-title{font-style:italic;font-weight:700;font-size:24px;margin:0 0 10px}
+#paper-timeline .lane-title.below{margin:10px 0 0}
+#paper-timeline .panel{border:1.5px solid var(--rule);padding:var(--pad)}
+#paper-timeline .panel.top{background:#f1f0fb}
+#paper-timeline .lane{display:grid;grid-template-columns:repeat(11,var(--col));gap:var(--gap)}
+#paper-timeline .tl-col{display:flex;flex-direction:column;gap:8px}
+#paper-timeline .top .tl-col{justify-content:flex-end}
+
+#paper-timeline .tl-card{display:block;text-decoration:none;color:inherit;border:1.5px solid var(--line);background:var(--bg);border-radius:3px;padding:8px 10px 9px;
+  transition:opacity .2s,filter .2s,transform .15s,box-shadow .15s}
+#paper-timeline .tl-card:hover,#paper-timeline .tl-card:focus-visible,#paper-timeline .tl-card.is-active{transform:translateY(-2px);box-shadow:0 6px 16px rgba(31,26,102,.16);outline:none}
+#paper-timeline .tl-card .t{font-size:16.5px;line-height:1.24}
+#paper-timeline .tl-card .t b{font-weight:700}
+#paper-timeline .tl-card .m{font-style:italic;color:var(--muted);font-size:14px;margin:5px 0 6px}
+#paper-timeline .tags{display:flex;flex-wrap:wrap;gap:4px}
+#paper-timeline .tag{font-size:12.5px;line-height:1;color:#fff;padding:4px 6px 5px;border-radius:2px;background:var(--c)}
+
+#paper-timeline .axis{position:relative;display:grid;grid-template-columns:repeat(11,var(--col));gap:var(--gap);padding:0 calc(var(--pad) + 1.5px);margin:var(--axis-gap) 0}
+#paper-timeline .axis::before{content:"";position:absolute;left:0;right:-14px;top:50%;border-top:2px solid var(--rule)}
+#paper-timeline .axis::after{content:"";position:absolute;right:-16px;top:50%;transform:translateY(-50%);border:7px solid transparent;border-left:12px solid var(--rule);border-right:0}
+#paper-timeline .cell{position:relative;text-align:center;height:26px}
+#paper-timeline .month{position:relative;z-index:1;background:var(--global-bg-color,#fff);padding:0 8px;font-style:italic;font-size:19px;color:#6d6aa8;line-height:26px}
+#paper-timeline .year{position:absolute;z-index:1;left:-6px;top:0;background:#6b5be6;color:#fff;font-weight:700;font-size:19px;line-height:26px;padding:0 9px;box-shadow:0 0 0 5px var(--global-bg-color,#fff)}
+#paper-timeline .cell.up::before,#paper-timeline .cell.down::after{content:"";position:absolute;left:50%;border-left:1.5px solid #8c89a8;height:calc(var(--axis-gap) + var(--pad) + 1.5px)}
+#paper-timeline .cell.up::before{bottom:100%}
+#paper-timeline .cell.down::after{top:100%}
+
+#paper-timeline .legend{margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center}
+#paper-timeline .legend h4{margin:0;font-style:italic;font-weight:700;font-size:19px}
+#paper-timeline .legend .row{display:flex;flex-wrap:wrap;gap:6px 22px}
+#paper-timeline .legend button{font:inherit;font-size:17px;color:var(--ink);background:none;border:0;padding:2px 4px;border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+#paper-timeline .legend button:hover{background:#f1f0fb}
+#paper-timeline .legend button[aria-pressed="true"]{background:#e6e3fa}
+#paper-timeline .legend i{width:32px;height:16px;border:1.5px solid var(--line);background:var(--bg);border-radius:2px}
+
+#paper-timeline .is-filtering .tl-card:not(.is-match){opacity:.22;filter:saturate(0)}
+
+#paper-timeline .tip{position:fixed;z-index:10;max-width:340px;background:#fff;border:1.5px solid var(--tip-line,#1f1a66);border-radius:4px;padding:10px 12px;box-shadow:0 10px 28px rgba(31,26,102,.2);font-size:14px;line-height:1.35}
+#paper-timeline .tip[hidden]{display:none}
+#paper-timeline .tip .tt{font-weight:700;font-size:15px;margin-bottom:5px}
+#paper-timeline .tip .au{color:#3c3763;margin-bottom:5px}
+#paper-timeline .tip .au b{color:var(--ink)}
+#paper-timeline .tip .vn{font-style:italic;color:var(--muted);margin-bottom:7px}
+#paper-timeline .tip .tags{margin-bottom:8px}
+#paper-timeline .tip .links{display:flex;gap:12px;flex-wrap:wrap}
+#paper-timeline .tip .links a{color:#5544d8;font-weight:700;text-decoration:none}
+#paper-timeline .tip .links a:hover{text-decoration:underline}
+html[data-theme="dark"] #paper-timeline{--ink:#e4e0ff;--muted:#aaa5c8;--rule:#8f86e8}
+html[data-theme="dark"] #paper-timeline .panel.top{background:rgba(143,134,232,.08)}
+html[data-theme="dark"] #paper-timeline .tl-card,html[data-theme="dark"] #paper-timeline .legend i{background:color-mix(in srgb,var(--line) 22%,var(--global-bg-color))}
+html[data-theme="dark"] #paper-timeline .month{color:#b3aee6}
+html[data-theme="dark"] #paper-timeline .legend button:hover{background:rgba(143,134,232,.15)}
+html[data-theme="dark"] #paper-timeline .legend button[aria-pressed="true"]{background:rgba(143,134,232,.28)}
+html[data-theme="dark"] #paper-timeline .tip{background:var(--global-bg-color)}
+html[data-theme="dark"] #paper-timeline .tl-card .t,html[data-theme="dark"] #paper-timeline .tip .tt{color:#fff}
+html[data-theme="dark"] #paper-timeline .tip .au{color:#cfcae8}
+html[data-theme="dark"] #paper-timeline .tip .links a{color:#b1a6ff}
+</style>
+<div id="paper-timeline">
+  <div class="tl-scroll">
+    <div class="tl-inner">
+      <h3 class="lane-title">Generative Models and Their Applications</h3>
+      <div class="panel top"><div class="lane" data-lane="top"></div></div>
+      <div class="axis"></div>
+      <div class="panel bottom"><div class="lane" data-lane="bottom"></div></div>
+      <h3 class="lane-title below">Therapeutics and Drug Delivery</h3>
+    </div>
+  </div>
+  <div class="legend"></div>
+  <div class="tip" role="tooltip" hidden></div>
+</div>
+
+<script>
+(() => {
+  const AREAS = {
+    generative: {label: 'New generative models', tag: 'New models', line: '#6a5fd6', bg: '#e9e7fa', c: '#5a4fd0', group: 'Methods'},
+    discrete: {label: 'Discrete diffusion & flow', tag: 'Discrete', line: '#3fa7c9', bg: '#e3f1f7', c: '#2b88ad', group: 'Methods'},
+    schrodinger: {label: 'Schrödinger bridges', tag: 'Schrödinger', line: '#e0a6ea', bg: '#f8ecfa', c: '#b065d4', group: 'Methods'},
+    alignment: {label: 'Reward alignment & guidance', tag: 'Guidance', line: '#4f8de0', bg: '#e1ecfb', c: '#2f7de1', group: 'Methods'},
+    discovery: {label: 'Generative discovery', tag: 'Discovery', line: '#8fb8e8', bg: '#e8f0fa', c: '#4b8be0', group: 'Methods'},
+    language: {label: 'Language modeling & reasoning', tag: 'Language', line: '#a89be8', bg: '#ecebfb', c: '#9a85e8', group: 'Applications'},
+    dynamics: {label: 'Molecular dynamics', tag: 'Mol. dynamics', line: '#d0508a', bg: '#f9e1ec', c: '#d0508a', group: 'Applications'},
+    biology: {label: 'Biomolecular design & discovery', tag: 'Biomolecules', line: '#8edcc0', bg: '#e6f6ef', c: '#2a9d6f', group: 'Applications'},
+    cells: {label: 'Cell state modeling', tag: 'Cell states', line: '#a8dcc4', bg: '#e9f6ef', c: '#4a9e78', group: 'Applications'},
+    delivery: {label: 'mRNA & nanoparticle delivery', tag: 'Delivery', line: '#9b98b5', bg: '#fff', c: '#7c7a9a', group: 'Applications'},
+  };
+
+  // each column lists its papers from the axis outward
+  const P = (name, rest, date, venue, areas, authors, paper, extra = {}) => ({name, rest, date, venue, areas, authors, paper, ...extra});
+  const COLS = [
+    {month: 'Jan', year: 2024, top: [], bottom: [
+      P('', 'Optimized microfluidic formulation and organic excipients for improved lipid nanoparticle mediated genome editing', 'Jan 2024', 'Lab on a Chip', ['delivery'],
+        'Rohan Palanki, Emily L. Han, Amanda M. Murray, Rohin Maganti, Sophia Tang, Kelsey L. Swingle, Dongyoon Kim, Hannah Yamagata, Hannah C. Safford, Kaitlin Mrksich, William H. Peranteau, Michael J. Mitchell', 'https://doi.org/10.1039/D4LC00283K'),
+      P('', 'Predictive High-Throughput Platform for Dual Screening of mRNA Lipid Nanoparticle Blood–Brain Barrier Transfection and Crossing', 'Jan 2024', 'Nano Letters', ['delivery'],
+        'Emily L. Han, Marshall S. Padilla, Rohan Palanki, Dongyoon Kim, Kaitlin Mrksich, Jacqueline J. Li, Sophia Tang, Il-Chul Yoon, Michael J. Mitchell', 'https://doi.org/10.1021/acs.nanolett.3c03509'),
+    ]},
+    {month: 'Dec', top: [
+      P('PepTune', ': De Novo Generation of Therapeutic Peptides with Multi-Objective-Guided Discrete Diffusion', 'Dec 2024', 'ICML 2025', ['discrete', 'alignment', 'biology'],
+        'Sophia Tang*, Yinuo Zhang*, Pranam Chatterjee', 'https://www.alphaxiv.org/abs/2412.17780', {code: 'https://github.com/sophtang/PepTune'}),
+    ], bottom: [
+      P('', 'Peptide-Functionalized Lipid Nanoparticles for Targeted Systemic mRNA Delivery to the Brain', 'Dec 2024', 'Nano Letters', ['delivery'],
+        'Emily L. Han, Sophia Tang, Dongyoon Kim, Amanda M. Murray, Kelsey L. Swingle, Alex G. Hamilton, Kaitlin Mrksich, Marshall S. Padilla, Rohan Palanki, Jacqueline J. Li, Michael J. Mitchell', 'https://doi.org/10.1021/acs.nanolett.4c05186'),
+    ]},
+    {month: 'Mar', year: 2025, top: [
+      P('Gumbel-Softmax Flow Matching', ' with Straight-Through Guidance for Controllable Biological Sequence Generation', 'Mar 2025', 'arXiv', ['generative', 'discrete'],
+        'Sophia Tang, Yinuo Zhang, Alexander Tong, Pranam Chatterjee', 'https://www.alphaxiv.org/abs/2503.17361'),
+    ], bottom: [
+      P('', 'Peptide-functionalized nanoparticles for brain-targeted therapeutics', 'Mar 2025', 'Drug Delivery and Translational Research', ['delivery'],
+        'Sophia Tang, Emily L. Han, Michael J. Mitchell', 'https://doi.org/10.1007/s13346-025-01840-w'),
+    ]},
+    {month: 'May–Jun', top: [
+      P('Multi-Objective-Guided Discrete Flow Matching', ' for Controllable Biological Sequence Design', 'May 2025', 'arXiv', ['biology'],
+        'Tong Chen, Yinuo Zhang, Sophia Tang, Pranam Chatterjee', 'https://www.alphaxiv.org/abs/2505.07086', {code: 'https://huggingface.co/ChatterjeeLab/MOG-DFM'}),
+      P('Branched Schrödinger Bridge Matching', '', 'Jun 2025', 'ICLR 2026', ['schrodinger', 'cells'],
+        'Sophia Tang, Yinuo Zhang, Alexander Tong, Pranam Chatterjee', 'https://www.alphaxiv.org/abs/2506.09007', {code: 'https://github.com/sophtang/BranchSBM', website: 'https://sophtang.github.io/branch-sbm/'}),
+    ], bottom: []},
+    {month: 'Sep–Nov', top: [
+      P('TR2-D2', ': Tree Search Guided Trajectory-Aware Fine-Tuning for Discrete Diffusion', 'Sep 2025', 'arXiv', ['discrete', 'alignment', 'biology'],
+        'Sophia Tang*, Yuchen Zhu*, Molei Tao, Pranam Chatterjee', 'https://www.alphaxiv.org/abs/2509.25171', {code: 'https://github.com/sophtang/TR2-D2'}),
+      P('Entangled Schrödinger Bridge Matching', '', 'Nov 2025', 'NeurIPS 2026', ['schrodinger', 'dynamics', 'cells'],
+        'Sophia Tang, Yinuo Zhang, Pranam Chatterjee', 'https://www.alphaxiv.org/abs/2511.07406', {code: 'https://github.com/sophtang/EntangledSBM', website: 'https://sophtang.github.io/entangledsbm/'}),
+    ], bottom: []},
+    {month: 'Jan', year: 2026, top: [], bottom: [
+      P('', 'High-Throughput In Vivo Screening Identifies Structural Factors Driving mRNA Lipid Nanoparticle Delivery to the Brain', 'Jan 2026', 'ACS Nano', ['delivery'],
+        'Emily L. Han, Dongyoon Kim, Amanda M. Murray, Kaitlin Mrksich, Alex G. Hamilton, Sophia Tang, Soyeon Yoo, Audrey T. Zhu, Elaine R. Tong, Rohan Palanki, et al.', 'https://pubs.acs.org/doi/full/10.1021/acsnano.5c19138'),
+      P('PeptiVerse', ': A Unified Platform for Therapeutic Peptide Property Prediction', 'Jan 2026', 'Nature Communications', ['biology'],
+        'Yinuo Zhang, Sophia Tang, Tong Chen, Elizabeth Mahood, Sophia Vincoff, Pranam Chatterjee', 'https://www.nature.com/articles/s41467-026-74167-w',
+        {code: 'https://huggingface.co/ChatterjeeLab/PeptiVerse', website: 'https://huggingface.co/spaces/ChatterjeeLab/PeptiVerse'}),
+    ]},
+    {month: 'Mar–May', top: [
+      P('Foundations of Schrödinger Bridges', ' for Generative Modeling', 'Mar 2026', 'arXiv', ['schrodinger'],
+        'Sophia Tang', 'https://www.alphaxiv.org/abs/2603.18992', {website: 'https://sophtang.github.io/foundations-of-sbm/'}),
+      P('TD3B', ': Transition-Directed Discrete Diffusion for Allosteric Binder Generation', 'May 2026', 'ICML 2026 Spotlight', ['biology'],
+        'Hanqun Cao*, Aastha Pal*, Sophia Tang, Yinuo Zhang, Jingjie Zhang, Pheng Ann Heng, Pranam Chatterjee', 'https://www.alphaxiv.org/abs/2605.09810', {code: 'https://huggingface.co/ChatterjeeLab/TD3B'}),
+    ], bottom: []},
+    {month: 'Jun', top: [
+      P('mRNAutilus', ': Multi-Objective-Guided Discrete Generation of mRNA with Optimized Therapeutic Properties', 'Jun 2026', 'arXiv', ['biology'],
+        'Sawan Patel*, Sophia Tang*, Yesol Kim*, Yinuo Zhang, Divya Srijay, Ping-Jung Lin, Shambhavi Shubham, Fengmei Pi, Cedric Wu, Sherwood Yao, Pranam Chatterjee', 'https://www.alphaxiv.org/abs/2605.31296',
+        {code: 'https://autona.atombio.ai/home', website: 'https://mrna-multi-objective-design.github.io/'}),
+      P('Active Flow Expansion', ' for Out-of-Distribution Discovery: from Theory to Molecules', 'Jun 2026', 'NeurIPS 2026', ['discovery', 'biology'],
+        'Riccardo De Santi, Bruce Lee, Cristian Perez Jensen, Kimon Protopapas, Sophia Tang, Cheng-Hao Liu, Pranam Chatterjee, Yisong Yue, Andreas Krause', 'https://www.alphaxiv.org/abs/2606.08802',
+        {code: 'https://github.com/riccardodesanti/active_diffusion_models'}),
+      P('A2D2', ': Fine-Tuning Any-Length Discrete Diffusion for Adaptive Decoding', 'Jun 2026', 'arXiv', ['discrete', 'alignment', 'language', 'biology'],
+        'Sophia Tang, Yuchen Zhu, Molei Tao, Pranam Chatterjee', 'https://www.alphaxiv.org/abs/2606.13565',
+        {code: 'https://github.com/sophtang/A2D2', website: 'https://sophtang.github.io/adaptive-anylength-discrete-diffusion/'}),
+    ], bottom: []},
+    {month: 'Jul–Aug', top: [
+      P('Expanding Flow Maps', '', 'Jul 2026', 'NeurIPS 2026', ['generative', 'language', 'biology'],
+        'Sophia Tang, Pranam Chatterjee', 'https://www.alphaxiv.org/abs/2607.21585',
+        {code: 'https://github.com/sophtang/ExpandingFlowMaps', website: 'https://sophtang.github.io/expanding-flow-maps/'}),
+      P('Beckmann Transport Models', ': From Autonomous Flows to One-Step Maps', 'Aug 2026', 'NeurIPS 2026', ['generative'],
+        'Cheuk-Kit Lee, Florentin Coeurdoux, Yuyuan Chen, Sophia Tang, Peter Potaptchik, Yilun Du, Michael S. Albergo, Eric Vanden-Eijnden', 'https://www.alphaxiv.org/abs/2608.01692'),
+    ], bottom: []},
+    {month: 'Sep–Oct', top: [
+      P('Discrete Beckmann Transport Models', ' for One-Step Language Modeling and Reasoning', 'Sep 2026', 'arXiv', ['generative', 'discrete', 'language'],
+        'Sophia Tang, Shiyi Wang', 'https://www.alphaxiv.org/abs/2609.15903',
+        {code: 'https://github.com/sophtang/DBTM', website: 'https://sophtang.github.io/discrete-beckmann-transport/'}),
+      P('LLM-to-Flow Distillation', ': Teaching Natural Language Goals to Scientific Generators', 'Oct 2026', 'arXiv', ['discovery', 'biology'],
+        'Riccardo De Santi*, Federico Di Gennaro*, Angelo Gnazzo*, Sophia Tang, Pranam Chatterjee, Fanny Yang, İsmail İlkan Ceylan, Michael M. Bronstein, Andreas Krause', 'https://www.alphaxiv.org/abs/2610.17246',
+        {code: 'https://github.com/FedericoDiGennaro/LLM-to-Flow-Distillation', website: 'https://llm-to-flow-distillation.github.io/'}),
+    ], bottom: []},
+    {month: 'Nov', top: [
+      P('A Survey on Continuous Diffusion and Flow Language Models', '', 'Nov 2026', 'alphaXiv', ['discrete', 'language'],
+        'Sophia Tang, Chanhyuk Lee, Floor Eijkelboom, Jinwoo Kim', 'https://www.alphaxiv.org/abs/2611.continuous-diffusion-flow-language-models',
+        {code: 'https://github.com/sophtang/Awesome-Continuous-Language-Models', website: 'https://continuous-lm.github.io/'}),
+      P('Probing the Biomolecular Design Space', ' with Generative Modeling', 'Nov 2026', 'Current Opinion in Structural Biology', ['discovery', 'biology'],
+        'Sophia Tang, Yinuo Zhang, Pranam Chatterjee', 'https://doi.org/10.1016/j.sbi.2026.103428',
+        {code: 'https://github.com/sophtang/Awesome-Generative-Biomolecular-Design', website: 'https://generative-biomolecular-design.github.io/'}),
+    ], bottom: []},
+  ];
+
+  const root = document.getElementById('paper-timeline');
+  const tip = root.querySelector('.tip');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const tagsHtml = areas => `<div class="tags">${areas.map(a => `<span class="tag" style="--c:${AREAS[a].c}">${esc(AREAS[a].tag)}</span>`).join('')}</div>`;
+  const papers = [];
+
+  function cardHtml(p) {
+    const i = papers.push(p) - 1;
+    const a = AREAS[p.areas[0]];
+    return `<a class="tl-card" href="${esc(p.paper)}" target="_blank" rel="noopener" data-i="${i}" data-areas="${p.areas.join(' ')}" style="--line:${a.line};--bg:${a.bg}">
+      <div class="t">${p.name ? `<b>${esc(p.name)}</b>` : ''}${esc(p.rest)}</div>
+      <div class="m">${esc(p.date)} · ${esc(p.venue)}</div>${tagsHtml(p.areas)}</a>`;
+  }
+  for (const lane of root.querySelectorAll('.lane')) {
+    const side = lane.dataset.lane;
+    // the top lane stacks upward, so its card nearest the axis comes last
+    lane.innerHTML = COLS.map(c => {
+      const list = side === 'top' ? [...c[side]].reverse() : c[side];
+      return `<div class="tl-col">${list.map(cardHtml).join('')}</div>`;
+    }).join('');
+  }
+  root.querySelector('.axis').innerHTML = COLS.map(c =>
+    `<div class="cell${c.top.length ? ' up' : ''}${c.bottom.length ? ' down' : ''}">${c.year ? `<span class="year">${c.year}</span>` : ''}<span class="month">${c.month}</span></div>`).join('');
+
+  const groups = ['Methods', 'Applications'];
+  root.querySelector('.legend').innerHTML = groups.map(g => `<h4>${g}</h4><div class="row">${
+    Object.entries(AREAS).filter(([, a]) => a.group === g).map(([id, a]) =>
+      `<button type="button" data-filter="${id}" aria-pressed="false"><i style="--line:${a.line};--bg:${a.bg}"></i>${esc(a.label)}</button>`).join('')}</div>`).join('');
+
+  const cards = [...root.querySelectorAll('.tl-card')];
+
+  function showTip(card) {
+    const p = papers[card.dataset.i];
+    const authors = esc(p.authors).replace(/Sophia Tang\*?/g, m => `<b>${m}</b>`);
+    const links = [`<a href="${esc(p.paper)}" target="_blank" rel="noopener">Paper ↗</a>`];
+    if (p.code) links.push(`<a href="${esc(p.code)}" target="_blank" rel="noopener">Code ↗</a>`);
+    if (p.website) links.push(`<a href="${esc(p.website)}" target="_blank" rel="noopener">Website ↗</a>`);
+    tip.innerHTML = `<div class="tt">${esc(p.name + p.rest)}</div><div class="au">${authors}</div>
+      <div class="vn">${esc(p.date)} · ${esc(p.venue)}</div>${tagsHtml(p.areas)}<div class="links">${links.join('')}</div>`;
+    tip.style.setProperty('--tip-line', AREAS[p.areas[0]].c);
+    tip.hidden = false;
+    const r = card.getBoundingClientRect();
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    const left = Math.max(8, Math.min(r.left + r.width / 2 - tw / 2, innerWidth - tw - 8));
+    const top = r.top - th - 10 >= 8 && r.top > innerHeight / 2 ? r.top - th - 10 : Math.min(r.bottom + 10, innerHeight - th - 8);
+    tip.style.left = `${left}px`;
+    tip.style.top = `${top}px`;
+  }
+
+  // the tooltip holds links, so it stays up while the pointer crosses the gap to reach it
+  let hideTimer, armed = null;
+  const hideTip = () => { clearTimeout(hideTimer); tip.hidden = true; };
+  const leaveSoon = () => { clearTimeout(hideTimer); hideTimer = setTimeout(hideTip, 180); };
+  tip.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+  tip.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') leaveSoon(); });
+
+  for (const card of cards) {
+    card.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') { clearTimeout(hideTimer); showTip(card); } });
+    card.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') leaveSoon(); });
+    card.addEventListener('focus', () => showTip(card));
+    card.addEventListener('blur', e => { if (!tip.contains(e.relatedTarget)) hideTip(); });
+    // on touch, the first tap shows details and the second opens the paper
+    card.addEventListener('pointerdown', e => { card.dataset.touch = e.pointerType === 'touch' ? '1' : ''; });
+    card.addEventListener('click', e => {
+      if (card.dataset.touch !== '1' || armed === card) return;
+      e.preventDefault();
+      armed?.classList.remove('is-active');
+      armed = card;
+      card.classList.add('is-active');
+      showTip(card);
+    });
+  }
+  document.addEventListener('pointerdown', e => {
+    if (armed && !armed.contains(e.target) && !tip.contains(e.target)) { armed.classList.remove('is-active'); armed = null; hideTip(); }
+  });
+  root.querySelector('.tl-scroll').addEventListener('scroll', hideTip, {passive: true});
+  // capture catches scrolling inside the popup too
+  document.addEventListener('scroll', hideTip, {passive: true, capture: true});
+
+  // legend entries highlight one research area at a time
+  let filter = null;
+  const legend = [...root.querySelectorAll('.legend button')];
+  function setFilter(next) {
+    filter = filter === next ? null : next;
+    root.querySelector('.tl-inner').classList.toggle('is-filtering', !!filter);
+    for (const card of cards) card.classList.toggle('is-match', !!filter && card.dataset.areas.split(' ').includes(filter));
+    for (const b of legend) b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
+  }
+  for (const b of legend) b.addEventListener('click', () => setFilter(b.dataset.filter));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideTip(); if (filter) setFilter(filter); } });
+})();
+</script>
