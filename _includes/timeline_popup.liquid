@@ -18,14 +18,14 @@
     const dialog = document.getElementById('popup-{{ include.hash }}');
     const scaled = dialog.querySelectorAll('{{ include.scale }}');
     const body = dialog.querySelector('.tl-dialog-body');
-    // shrink the timeline until it fits the window
+    // shrink the timeline until it fits the window; on phones stop at a readable size and scroll instead
     function fit() {
       if (!dialog.open) return;
       for (const el of scaled) el.style.zoom = 1;
       const cs = getComputedStyle(dialog);
       const roomH = innerHeight - 32 - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - dialog.querySelector('.tl-dialog-head').offsetHeight - 16;
       const roomW = innerWidth - 32 - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 4;
-      const k = Math.max(0.4, Math.min({{ include.max }}, roomH / body.offsetHeight, roomW / body.scrollWidth));
+      const k = Math.max(innerWidth < 700 ? 0.6 : 0.4, Math.min({{ include.max }}, roomH / body.offsetHeight, roomW / body.scrollWidth));
       for (const el of scaled) el.style.zoom = k;
     }
     function open() {
@@ -76,7 +76,18 @@
   backdrop-filter: blur(4px);
 }
 
+.tl-dialog-body {
+  overflow-x: auto;
+  /* room for the axis arrowhead, which pokes past the timeline's right edge */
+  padding-right: 18px;
+  margin-right: -18px;
+}
+
 .tl-dialog-head {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--global-bg-color);
   display: flex;
   justify-content: space-between;
   align-items: center;
