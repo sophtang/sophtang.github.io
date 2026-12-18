@@ -192,6 +192,14 @@ scholar:
   margin: 0 0 0.35rem;
 }
 
+.ac-authors {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--global-text-color-light);
+  margin: 0 0 0.5rem;
+}
+
 .ac-desc {
   font-family: 'Inter', -apple-system, sans-serif;
   font-size: 0.9rem;
@@ -255,6 +263,10 @@ html[data-theme="dark"] .post article .ac-title a.ac-stretch {
 }
 
 html[data-theme="dark"] .ac-meta {
+  color: #a39fd0;
+}
+
+html[data-theme="dark"] .ac-authors {
   color: #a39fd0;
 }
 

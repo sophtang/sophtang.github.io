@@ -43,6 +43,13 @@
     <h3 class="ac-title">
       <a class="ac-stretch" href="{{ article_url }}" target="_blank" rel="noopener">{{ entry.title }}</a>
     </h3>
+    {% if entry.author_array %}
+      <p class="ac-authors">
+        {%- for author in entry.author_array -%}
+          {{ author.first }} {{ author.last }}{% unless forloop.last %}, {% endunless %}
+        {%- endfor -%}
+      </p>
+    {% endif %}
     {% if entry.note %}<p class="ac-desc">{{ entry.note | strip }}</p>{% endif %}
     <span class="ac-cta">
       {{ cta }}
