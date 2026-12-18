@@ -66,6 +66,9 @@ ninja.data = [{
           section: "News",},{id: "news-our-survey-on-continuous-diffusion-and-flow-language-models-is-out-along-with-our-interactive-map-️-and-github-paper-collection",
           title: 'Our Survey on Continuous Diffusion and Flow Language Models is out, along with...',
           description: "",
+          section: "News",},{id: "news-two-papers-accepted-at-iclr-2027-main-discrete-beckmann-transport-models-and-llm-to-flow-distillation-our-beyond-next-token-prediction-bento-is-also-returning-looking-forward-to-seeing-everyone-in-sf",
+          title: 'Two papers accepted at ICLR 2027 main: Discrete Beckmann Transport Models 🛸 and...',
+          description: "",
           section: "News",},{
       id: 'light-theme',
       title: 'Change theme to light',
