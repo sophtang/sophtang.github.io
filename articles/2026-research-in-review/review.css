@@ -173,7 +173,7 @@ button svg { display: block; width: 18px; fill: none; stroke: currentColor; stro
 }
 .contents-nav.is-visible { opacity: 1; visibility: visible; transform: translate(0, -50%); }
 .contents-toggle { display: none; }
-.contents-list { list-style: none; padding-left: var(--contents-inset); }
+.contents-list { list-style: none; padding: 0; }
 .contents-list a { position: relative; display: flex; align-items: center; transition: color .18s; }
 .contents-list a[aria-current]::before { content: ""; position: absolute; background: var(--indigo); }
 @media (max-width: 1279px) {
@@ -189,7 +189,7 @@ button svg { display: block; width: 18px; fill: none; stroke: currentColor; stro
   .contents-current { color: var(--accent); padding-left: 9px; border-left: 1px solid var(--line); }
   .contents-list {
     display: none; position: absolute; bottom: calc(100% + 10px); left: 0;
-    padding: 12px 16px; background: var(--card); border: 1px solid var(--line);
+    padding: 12px 16px 12px 0; background: var(--card); border: 1px solid var(--line);
     border-radius: 12px; box-shadow: 0 8px 28px #1d1b5e1a;
   }
   .contents-toggle[aria-expanded="true"] ~ .contents-list { display: block; }
