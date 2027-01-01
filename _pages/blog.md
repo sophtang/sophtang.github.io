@@ -33,7 +33,7 @@ scholar:
 ---
 
 <p class="ac-intro">
-  Subcribe for the latest at <a href="https://alchemybio.substack.com/" target="_blank" rel="noopener">Alchemy Bio</a> ↗
+  Subscribe for the latest at <a href="https://alchemybio.substack.com/" target="_blank" rel="noopener">Alchemy Bio</a> ↗
 </p>
 
 <div class="publications ac-list">
