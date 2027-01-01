@@ -42,7 +42,7 @@
       {%- if entry.readtime %} · {{ entry.readtime }} min read{% endif -%}
     </p>
     <h3 class="ac-title">
-      <a class="ac-stretch" href="{{ article_url }}" target="_blank" rel="noopener">{{ entry.title }}</a>
+      <a class="ac-stretch" href="{{ article_url }}"{% if article_url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ entry.title }}</a>
     </h3>
     {% if entry.author_array %}
       <p class="ac-authors">
