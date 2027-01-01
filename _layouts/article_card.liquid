@@ -30,7 +30,8 @@
         </video>
       {% else %}
         {% assign entry_path = entry.preview | prepend: '/assets/img/publication_preview/' | relative_url %}
-        <img class="ac-media-el" src="{{ entry_path }}" alt="{{ entry.title }} preview" loading="lazy">
+        <img class="ac-media-el" src="{{ entry_path }}" alt="{{ entry.title }} preview"
+          {% if entry.preview_priority == 'high' %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}>
       {% endif %}
     </div>
   {% endif %}
