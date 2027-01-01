@@ -142,13 +142,17 @@ cite[data-keys]::before { content: '\2009'; }
 .blog .contents-subsections a { font-weight: 500; }
 .blog .contents-list a:hover, .blog .contents-list a:focus-visible, .blog .contents-list a[aria-current="location"] { color: var(--accent); }
 .blog .contents-list a[aria-current="location"] { font-weight: 700; }
-.blog .contents-list a[aria-current="location"]::before { left: calc(-1 * (var(--contents-inset) + var(--subsection-indent, 0px))); top: 0; bottom: 0; width: 2px; }
+/* The production minifier corrupts nested calc()/var() in negative offsets. */
+.blog .contents-list a[aria-current="location"]::before { left: -12px; top: 0; bottom: 0; width: 2px; }
+.blog .contents-subsections a[aria-current="location"]::before { left: -22px; }
 @media (min-width: 1280px) {
   .blog .contents-list { border-left: 0; box-shadow: inset 1px 0 var(--line); }
 }
 @media (max-width: 1279px) {
   .blog .contents-list { --contents-inset: 16px; width: 230px; max-height: min(70vh, 520px); }
   .blog .contents-list a { min-height: 38px; }
+  .blog .contents-list a[aria-current="location"]::before { left: -16px; }
+  .blog .contents-subsections a[aria-current="location"]::before { left: -26px; }
 }
 @media (max-width: 760px) {
   .post h3 { font-size: 22px; }

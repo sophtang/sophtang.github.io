@@ -177,7 +177,7 @@ button svg { display: block; width: 18px; fill: none; stroke: currentColor; stro
 .contents-list a { position: relative; display: flex; align-items: center; transition: color .18s; }
 .contents-list a[aria-current]::before { content: ""; position: absolute; background: var(--indigo); }
 @media (max-width: 1279px) {
-  .contents-nav { top: auto; bottom: max(20px, env(safe-area-inset-bottom)); left: 20px; width: auto; max-width: calc(100vw - 40px); transform: translateY(8px); }
+  .contents-nav { top: auto; bottom: max(20px, env(safe-area-inset-bottom)); left: 20px; width: auto; transform: translateY(8px); }
   .contents-nav.is-visible { transform: translateY(0); }
   .contents-heading { display: none; }
   .contents-toggle {

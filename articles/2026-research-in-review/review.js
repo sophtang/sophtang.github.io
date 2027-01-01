@@ -12,29 +12,53 @@ document.querySelector('.theme-toggle').onclick = () => {
 };
 
 const toggle = document.querySelector('.contents-toggle');
+const contents = document.querySelector('.contents-nav');
 const expanded = () => toggle.getAttribute('aria-expanded') === 'true';
+const closeContents = () => toggle.setAttribute('aria-expanded', 'false');
 toggle.onclick = () => toggle.setAttribute('aria-expanded', String(!expanded()));
 document.addEventListener('click', event => {
-  if (!toggle.contains(event.target)) toggle.setAttribute('aria-expanded', 'false');
-}, { capture: true });
-document.addEventListener('keydown', event => {
+  if (!contents.contains(event.target)) closeContents();
+});
+contents.addEventListener('focusout', event => {
+  if (!contents.contains(event.relatedTarget)) closeContents();
+});
+contents.addEventListener('keydown', event => {
   if (event.key === 'Escape' && expanded()) {
-    toggle.setAttribute('aria-expanded', 'false');
+    closeContents();
     toggle.focus();
   }
 });
 
-const contents = document.querySelector('.contents-nav');
 const links = [...contents.querySelectorAll('.contents-list a')];
 const sections = links.map(link => document.querySelector(link.hash));
+links.forEach((link, i) => {
+  link.addEventListener('click', event => {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.pushState(null, '', link.hash);
+    closeContents();
+    const section = sections[i];
+    const heading = section.querySelector('h1, h2, h3') || section;
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    section.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  });
+});
 function trackReading() {
   const visible = scrollY > 120;
   contents.classList.toggle('is-visible', visible);
   contents.inert = !visible;
-  if (!visible) toggle.setAttribute('aria-expanded', 'false');
+  if (!visible) closeContents();
   const line = Math.min(innerHeight * .28, 220);
   const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
-  const index = atEnd ? links.length - 1 : sections.findLastIndex(section => section.getBoundingClientRect().top <= line);
+  let index = sections.findLastIndex(section => section.getBoundingClientRect().top <= line);
+  // A part and its first subsection can both sit above the reading line after a jump.
+  const target = links.findIndex(link => link.hash === location.hash);
+  if (target >= 0 && Math.abs(sections[target].getBoundingClientRect().top - parseFloat(getComputedStyle(root).scrollPaddingTop)) < 1) {
+    index = target;
+  } else if (atEnd) {
+    index = links.length - 1;
+  }
   const current = links[index] || links[0];
   if (current.hasAttribute('aria-current')) return;
   contents.querySelector('[aria-current]')?.removeAttribute('aria-current');
@@ -44,7 +68,9 @@ function trackReading() {
 addEventListener('scroll', trackReading, { passive: true });
 addEventListener('resize', trackReading);
 addEventListener('load', trackReading);
-matchMedia('(max-width: 1279px)').addEventListener('change', () => toggle.setAttribute('aria-expanded', 'false'));
+addEventListener('pageshow', trackReading);
+new ResizeObserver(trackReading).observe(document.querySelector('#main'));
+matchMedia('(max-width: 1279px)').addEventListener('change', closeContents);
 trackReading();
 
 // A cached timeline can load before blog.js starts listening for figure heights.
