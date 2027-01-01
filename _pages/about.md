@@ -174,6 +174,9 @@ social: true # includes social icons at the bottom of the page
 /* photo: thin hairline outline, matching the publication previews */
 .profile figure img,
 .profile picture img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center;
   border: 1px solid var(--global-divider-color);
 }
 
