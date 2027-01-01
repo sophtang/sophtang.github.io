@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026: research in review · Sophia Tang</title>
+<meta name="description" content="Thoughts on the value proposition of diffusion and flow models as LLMs advance, how generative models can accelerate biological discovery, and what makes research meaningful.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="blog.css">
+<link rel="stylesheet" href="../../assets/neurips26/schedule.css">
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" defer></script>
+<script src="blog.js" defer></script>
+</head>
+<body class="blog">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+  <nav id="contents" class="contents-nav" aria-label="Page contents" inert>
+    <button class="contents-toggle" aria-expanded="false" aria-controls="contents-list"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h12"/></svg><span>Contents</span><span class="contents-current" aria-hidden="true">From 2026</span></button>
+    <p class="contents-heading">Contents</p>
+    <ol id="contents-list" class="contents-list">
+      <li><a href="#overview" aria-current="location"><span>From 2026</span></a></li>
+      <li><a class="contents-part" href="#diffusion"><span>I. Diffusion and flow</span></a>
+        <ol class="contents-subsections">
+          <li><a href="#expansion"><span>1. Adaptive flow dimensionality</span></a></li>
+          <li><a href="#recurrence"><span>2. One-step flow models</span></a></li>
+          <li><a href="#llm-to-flow"><span>3. Combining LLMs and flow capabilities</span></a></li>
+          <li><a href="#language"><span>4. Continuous language models</span></a></li>
+        </ol>
+      </li>
+      <li><a class="contents-part" href="#biology"><span>II. Biological discovery</span></a></li>
+      <li><a class="contents-part" href="#north-star"><span>III. My north star</span></a>
+        <ol class="contents-subsections">
+          <li><a href="#research"><span>1. What makes research meaningful</span></a></li>
+          <li><a href="#growth"><span>2. The path of maximum growth potential</span></a></li>
+        </ol>
+      </li>
+      <li><a href="#to-2027"><span>To 2027</span></a></li>
+    </ol>
+  </nav>
+<main id="main">
+<header id="overview" class="post-header wrap">
+<div><a class="back-link" href="https://sophtang.github.io/articles/">← Back to Technical Articles</a></div>
+<h1 class="post-title">2026: research in review</h1>
+<dl class="byline">
+<div><dt>Author</dt><dd><a href="https://sophtang.github.io/">Sophia Tang</a></dd></div>
+<div><dt>Published</dt><dd><time datetime="2027-01-01">Jan 1, 2027</time></dd></div>
+<div><dt>Reading time</dt><dd>22 minutes</dd></div>
+</dl>
+<p class="post-tldr"><strong>TL;DR:</strong> Thoughts on the value proposition of diffusion and flow models as LLMs advance, how generative models can accelerate biological discovery, and what makes research meaningful.</p>
+<hr class="post-rule tldr-rule">
+</header>
+<article class="post wrap">
+<section class="post-intro" aria-label="Introduction">
+<p>A lot has changed since my <a href="https://alchemybio.substack.com/p/2025-research-in-review"><em>2025: research in review</em></a>. Continuing the tradition, I thought I would write up a blog post reflecting on my year in research, but with a few more philosophical reflections and thoughts on the future.</p>
+<p>This is partially inspired by two questions I was asked quite often at NeurIPS:<sup class="fn"><a id="note-ref-1" href="#note-1">1</a></sup></p>
+<ol>
+<li><em>Where do you think generative modelling research is headed?</em></li>
+<li><em>What are your plans after graduation?</em></li>
+</ol>
+<p>I figured I would try to answer both questions here and share a few of my favourite projects from this year along the way.</p>
+<p>But first, some of my highlights from 2026:</p>
+<ul>
+<li>Received the <a href="https://cra.org/about/awards/outstanding-undergraduate-researcher-award/">CRA Outstanding Undergraduate Researcher Award</a> (1 of 8 across North America)!</li>
+<li>Presented <a class="paper-link" href="https://www.alphaxiv.org/abs/2506.09007">Branched Schrödinger Bridge Matching</a> at ICLR in Rio de Janeiro!</li>
+<li>Finished writing my <a class="paper-link" href="https://www.alphaxiv.org/abs/2603.18992">220-page book on Schrödinger bridges</a> for generative modelling (which I've been wanting to write since <a class="paper-link" href="https://www.alphaxiv.org/abs/2506.09007">BranchSBM</a> was published). Thank you for all the positive feedback!</li>
+<li>Presented <a href="https://sophtang.github.io/#neurips2026" aria-haspopup="dialog" aria-controls="popup-neurips2026">four papers</a> and co-organised the <a href="https://bento-neurips.github.io/">Beyond Next Token Prediction (BeNTo)</a> workshop at NeurIPS in Sydney.<sup class="fn"><a id="note-ref-2" href="#note-2">2</a></sup></li>
+<li>Released two survey papers, including one on <a class="paper-link" href="https://www.alphaxiv.org/abs/2611.continuous-diffusion-flow-language-models">continuous diffusion and flow language models</a> and one on <a class="paper-link" href="https://doi.org/10.1016/j.sbi.2026.103428">generative models for biological design</a>, as well as several <a href="https://sophtang.github.io/articles/">blog posts</a></li>
+<li>Honoured to have two papers (<a class="paper-link" href="https://www.alphaxiv.org/abs/2609.15903">DBTM</a> and <a class="paper-link" href="https://www.alphaxiv.org/abs/2611.continuous-diffusion-flow-language-models">continuous LM survey</a>) included in the list of <a class="paper-link" href="https://www.alphaxiv.org/abs/2612.the-top-100-ai-papers-in-2026">top 100 AI papers of 2026</a> by alphaXiv!</li>
+<li>And to end off the year, <a class="paper-link" href="https://www.alphaxiv.org/abs/2609.15903">Discrete Beckmann Transport Models</a> and <a class="paper-link" href="https://www.alphaxiv.org/abs/2610.17246">LLM-to-Flow Distillation</a> were both accepted to ICLR 2027! See you in SF!</li>
+<li>Above all, I had the pleasure of working with old and new collaborators, who are all so brilliant and inspiring and make me optimistic for the future of research.</li>
+</ul>
+<p>To visualise the papers I worked on in 2026 and the progression of my research since 2024, I put all my papers into an interactive timeline below.</p>
+<iframe class="fig-embed" src="paper-timeline.html" title="Interactive paper timeline, 2024–2026" width="100%" height="480"></iframe>
+<p>Here is a gallery of a few posters I presented this year!</p>
+<div class="gallery" role="region" aria-label="Conference posters" aria-roledescription="carousel">
+<div class="poster-track">
+<a href="https://sophtang.github.io/assets/pdf/branchsbm-poster.pdf" target="_blank" rel="noopener" data-caption="Branched Schrödinger Bridge Matching at ICLR in Rio."><img loading="lazy" src="graphics/branched-sbm-poster.jpg" width="4000" height="2000" alt="Branched Schrödinger Bridge Matching poster (PDF)"></a>
+<a href="https://sophtang.github.io/assets/pdf/entangled-poster.pdf" target="_blank" rel="noopener" data-caption="Entangled Schrödinger Bridge Matching at NeurIPS in Sydney."><img loading="lazy" src="graphics/entangled-sbm-poster.jpg" width="4000" height="2000" alt="Entangled Schrödinger Bridge Matching poster (PDF)"></a>
+<a href="https://sophtang.github.io/assets/pdf/efm-poster.pdf" target="_blank" rel="noopener" data-caption="Expanding Flow Maps at NeurIPS in Sydney."><img loading="lazy" src="graphics/efm-poster.jpg" width="4000" height="2000" alt="Expanding Flow Maps poster (PDF)"></a>
+</div>
+<div class="poster-controls" hidden>
+<button type="button" aria-label="Previous poster"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span aria-live="polite" aria-atomic="true"></span>
+<button type="button" aria-label="Next poster"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+</div>
+</section>
+<header class="part" id="diffusion"><p class="part-label">Part I</p><h2 id="h-diffusion">The value proposition of diffusion and flow</h2></header>
+<section class="part-body" aria-labelledby="h-diffusion">
+<p>As autoregressive LLMs become increasingly capable, a question I get asked quite often when presenting my work (and think about a lot myself) is <em>what advantage do diffusion and flow models bring?</em></p>
+<p>A year ago, my answer would probably have been the ability to generate in parallel and with global dependencies. While I still think these are core reasons, I believe we’re only scratching the surface of what these models have to offer.</p>
+<p>For one, flow matching treats generation as a continuous process of refinement, providing a natural interpretation of a <em>partially generated sequence</em>, where a token is in a <em>superposition</em> between states that can be resolved conditioned on both its prefix and its suffix. Several of my projects this year have been leveraging the unique properties of diffusion and flow models to unlock new algorithms and capabilities, asking questions like:</p>
+<p><em>How do we enable variable-length generation for flows? How do we compress generation while preserving joint refinement? How can we use LLMs synergistically with flow models?</em></p>
+<h3 id="expansion"><span class="sec-num">1</span>Generating the dimensionality jointly during inference</h3>
+<p>If you had asked me how many words this article was going to be before I started writing it, I would likely have been way off. Even now, I keep going back and inserting sentences into previous sections.</p>
+<p>An autoregressive LM naturally decides how long its response is by predicting an end-of-sequence token. But once it’s generated a paragraph, it can’t go back and insert a sentence in the middle of it under standard left-to-right decoding.</p>
+<p>A flow model, on the other hand, can simultaneously revise all the tokens in a partially generated sequence. And even though most flow models train on data with an end-of-sequence token or padding tokens, you still have to decide how many token positions to allocate before generating.</p>
+<p>One solution would be to first sample a length from a learned length distribution and then generate a sequence conditioned on that length, which gives a perfectly valid factorisation of the joint distribution over sequence length and content, $p(L,x)=p(L)p(x\mid L)$.</p>
+<p>But going back to the example of writing this article, I didn’t decide to add another paragraph because I had underestimated the length of my article. I decided to add another paragraph because of <em>what I had already written</em>.</p>
+<p><em>What if I could decide both how many tokens I need and where I need them as I’m generating a sequence?</em></p>
+<p>This was one of the motivations behind <a class="paper-link" href="https://www.alphaxiv.org/abs/2607.21585">Expanding Flow Maps</a> (EFM) (presented at NeurIPS 2026). One difficulty is that if I define a velocity field over 128 token representations, I can integrate it for as long as I’d like and I’ll still have 128 token representations.</p>
+<figure class="post-figure" id="fig-efm-fast">
+<video controls muted playsinline loop preload="none" poster="graphics/efm-fast.jpg" src="graphics/efm-fast.mp4"></video>
+<figcaption><a class="paper-link" href="https://www.alphaxiv.org/abs/2607.21585">Expanding generative flows and flow maps</a> alternate between adding new elements and refining the ones already present.</figcaption>
+</figure>
+<p>The key idea of EFM is to factor each step in the generative process into two operations. The <em>expand operator</em>, $\mathcal E_{s,t}$, expands the state by inserting new noisy positions conditioned on the current state and time interval, and the <em>transport operator</em>, $X_{s,t}$, transports the expanded state from time $s$ to time $t$, where each token has its own local denoising clock.</p>
+$$\Phi_{s,t}(x_s)=X_{s,t}\big(\mathcal E_{s,t}(x_s)\big).$$
+<p><em>How do we learn where to insert tokens?</em> Suppose I take the sentence “I wish you a happy New Year” and, for simplicity, treat each word as a token. If the only words I’ve inserted so far are “I”, “you” and “happy”, I know exactly how many tokens are missing in each gap. There’s one between “I” and “you”, one between “you” and “happy”, and two after “happy”.</p>
+<p>During training, we sample an insertion time for each token in the clean sequence. So even though the model only sees a <em>partially denoised</em> version of the tokens we’ve inserted so far, we know how many tokens are still missing from each gap. We train the model to predict these counts in expectation and use the insertion schedule to work out how many to expect in the next step. At inference, we can use these predictions to grow the sequence as we denoise it.</p>
+<p>By the time “wish” is inserted, the model might already be quite confident about “happy”. So we give each token its own local time, starting at zero when it’s inserted and reaching one at the global time $t=1$. This way, the model has room to decide between “happy” and other possibilities (such as “healthy”) as it figures out what goes around it.</p>
+<p>Between insertions, the flow evolves deterministically. Each insertion changes the dimension of the state. Together, these dynamics form a <em>piecewise deterministic Markov process</em> that we can distill into a few-step expanding flow map. As the sequence grows, we can steer both where to insert tokens and how to revise the surrounding text.</p>
+<p>With EFM, I can generate a sequence much the way I’ve been writing this blog, starting with a blank canvas without a specified length, inserting new phrases and revising the surrounding context along the way.</p>
+<figure class="post-figure post-figure-image" id="fig-efm-sequence">
+<video muted playsinline loop preload="none" poster="graphics/efm-sequence.png" width="1200" height="492" src="graphics/efm-sequence.mp4"></video>
+<figcaption>How tokens are inserted and refined with the <a class="paper-link" href="https://www.alphaxiv.org/abs/2607.21585">expanding flows framework</a>. Each tick marks a new token’s arrival. The bars show how its distribution over letters sharpens on its own clock.</figcaption>
+</figure>
+<p>So far, we’ve given our model the flexibility to decide where it needs more tokens. <em>But what if we also wanted to give it the flexibility to decide which tokens it needs to spend more time thinking about?</em></p>
+<h3 id="recurrence"><span class="sec-num">2</span>Refining a sequence with a one-step flow model</h3>
+<p>We explore one interesting answer to this question in our recent paper, <a class="paper-link" href="https://www.alphaxiv.org/abs/2609.15903">Discrete Beckmann Transport Models for One-Step Language Modeling and Reasoning</a> (DBTM).<sup class="fn"><a id="note-ref-3" href="#note-3">3</a></sup></p>
+<figure class="post-figure" id="fig-dbtm-mechanism-4k">
+<video controls muted playsinline preload="none" poster="graphics/dbtm-mechanism.jpg" src="graphics/dbtm-mechanism.mp4"></video>
+<figcaption>How <a class="paper-link" href="https://www.alphaxiv.org/abs/2609.15903">Discrete Beckmann Transport Models</a> turn noise into a sequence of tokens in one step.</figcaption>
+</figure>
+<p>At inference time, DBTM looks very much like a one-step denoiser. So you might ask, <em>how is this any different from an autoregressive model with a multi-token prediction head?</em> After all, both can predict an entire span of tokens in a single forward pass.</p>
+<p>The distinction lies in what the model is trained to take as input and which dependencies the flow objective distills into a single forward pass. In DBTM, a prediction at one position can depend on the partially denoised tokens on either side of it.</p>
+<p>Going back to my New Year’s example, suppose I’m generating “I wish you a happy New Year”. I might already be quite confident about “New Year”, but still be debating between “happy”, “healthy” and “productive”. Rather than committing to a single token at each position, I can represent my uncertainty as a probability distribution over the vocabulary.</p>
+<p>The result is a <em>partially denoised sequence</em>, where some tokens are nearly determined while others remain uncertain.</p>
+<p>Building on <a class="paper-link" href="https://www.alphaxiv.org/abs/2608.01692">Beckmann Transport Models</a> (presented at NeurIPS 2026), we train a single time-independent map to take intermediate states along a flow directly to their clean endpoints.</p>
+<p><strong>Training a one-step model on a variety of intermediate states not only distils the joint dependencies between tokens into a single forward pass, but also expands what we can do at inference time.</strong></p>
+<p>For instance, we can commit to the tokens we’re confident about, renoise the remaining positions and apply the map again. So once I’ve settled on “New Year”, I can use that information to help decide what kind of year I want to wish you.</p>
+<figure id="fig-refinement" class="post-figure">
+  <video controls muted playsinline preload="metadata" poster="graphics/dbtm-refinement-rounds.jpg" src="graphics/dbtm-refinement-rounds.mp4"></video>
+  <figcaption>With each additional model call, <a class="paper-link" href="https://www.alphaxiv.org/abs/2609.15903">DBTM</a> refines the sequence by committing to high-confidence tokens, renoising the remaining positions and reapplying the map.</figcaption>
+</figure>
+<p>We also get a natural <em>stopping criterion</em>. Once we’ve committed to every token, we’re done! The amount of computation we spend at inference time can therefore adapt to the sample.<sup class="fn"><a id="note-ref-4" href="#note-4">4</a></sup></p>
+<p>More broadly, there is a strong connection between diffusion and flow models and recent work in looping and recurrent language models. If I want to repeatedly apply the same neural network to solve a problem, <em>what should I pass from one iteration to the next? A sequence of discrete tokens, the hidden representations of my Transformer, or a distribution over possible answers?</em></p>
+<p>In the diffusion and flow literature, we’ve been thinking about this question for quite some time! We explicitly construct a family of intermediate states and train a neural network to make predictions conditioned on these states. In self-conditioning, we even feed the model’s previous prediction of the clean sample back into itself.</p>
+<p>This opens up the possibility of designing a generative process around <em>how we want the model to reason</em>. <em>What information should persist between iterations? What should the model be allowed to revise? How does it know when it’s done thinking?</em></p>
+<h3 id="llm-to-flow"><span class="sec-num">3</span>Distilling LLM knowledge into a flow</h3>
+<p>It is clear that diffusion and flow models bring unique capabilities, but instead of debating whether they can compete with increasingly capable LLMs, what if we instead ask <em>how we can get the best of both worlds?</em></p>
+<p>Even though I’ve spent quite a bit of time thinking about how to train generative models for biological sequences, there are frontier LLMs that have read more biology papers than I could ever hope to read in my lifetime. This raises the question: <em>How do I get all of this knowledge into my generative model?</em></p>
+<p>A domain-specific flow or diffusion model has learned a lot about what a peptide looks like from millions of examples and how to effectively sample from the distribution, while an LLM has access to a wealth of biological knowledge described in natural language. Imagine being able to describe what you want a molecule to do in natural language, just as you would to another scientist, and having the model generate viable candidates to test. For many scientists, this would be a game changer.</p>
+<p>In <a class="paper-link" href="https://www.alphaxiv.org/abs/2610.17246">LLM-to-Flow Distillation</a>,<sup class="fn"><a id="note-ref-5" href="#note-5">5</a></sup> we can use any frontier LLM as a judge. Given a high-level scientific goal, the LLM looks at what the generator can currently produce and proposes a curriculum of intermediate goals. It then discriminates between <em>positive</em> and <em>negative</em> samples for each goal and uses this feedback to fine-tune the generator to shift its distribution towards positive samples.</p>
+<figure id="fig-lfd" class="post-figure">
+  <video controls muted playsinline preload="metadata" width="1920" height="1080" src="graphics/llm-to-flow-distillation.mp4"></video>
+  <figcaption><a class="paper-link" href="https://www.alphaxiv.org/abs/2610.17246">LLM-to-Flow Distillation</a> uses frontier LLMs to break a scientific goal expressed in natural language into smaller steps and judge the samples a domain-specific model generates. We use these judgements to fine-tune the model.</figcaption>
+</figure>
+<p><em>Why bother with intermediate goals?</em> Imagine asking a scientist to decide which peptide in a batch is best at doing something none of them comes remotely close to doing. They would probably have a very hard time giving you useful feedback. But they would likely be able to identify several simpler properties satisfied by some candidates that would make a more promising starting point.</p>
+<p>One neat aspect of this approach is that the LLM doesn’t need to know how to generate a good peptide itself, and we don’t have to change any of its weights. It just needs to provide useful feedback.</p>
+<p>This also gives scientists the freedom to inspect, modify and sample from their own specialised generative models independently of closed-source LLMs. And as LLMs advance, the capabilities of our method advance with them.</p>
+<h3 id="language"><span class="sec-num">4</span>The future of continuous language models</h3>
+<p>My first experience training a continuous flow model for sequences was early last year when I was working on <a class="paper-link" href="https://www.alphaxiv.org/abs/2503.17361">Gumbel-Softmax Flow Matching</a>. At the time, I found it significantly more difficult to train than masked discrete diffusion. Meanwhile, discrete diffusion was taking off as progress on continuous methods stalled.</p>
+<p>But that all changed in 2026. Starting with core methods like <a class="paper-link" href="https://www.alphaxiv.org/abs/2602.16813">flow map language models (FMLM)</a> in simplex space and <a class="paper-link" href="https://www.alphaxiv.org/abs/2605.10938">embedded language flows (ELF)</a> in embedding space, a wave of advancements pushed continuous models to redefine the quality-speed frontier of diffusion-based language models.</p>
+<p>In retrospect, this shift from discrete to continuous models was bound to happen. Discrete methods were reaching their limit in the tradeoff between <em>speed</em>, which is mathematically bounded by the factorisation error incurred when generating correlated tokens in parallel, and <em>quality</em>, which still falls short of autoregressive LLMs. Simultaneously, continuous diffusion for images has achieved significant speedups through new distillation methods like <a class="paper-link" href="https://www.alphaxiv.org/abs/2505.13447">MeanFlow</a> and <a class="paper-link" href="https://www.alphaxiv.org/abs/2406.07507">flow maps</a> without sacrificing image quality.</p>
+<figure class="post-figure post-figure-image" id="fig-continuous-timeline">
+<a href="graphics/continuous-lm-timeline.png" target="_blank" rel="noopener" title="Open the full-size timeline"><img src="graphics/continuous-lm-timeline.png" width="4880" height="2300" loading="lazy" alt="Timeline from 2020 to 2026. Dashed arrows trace how methods for image and video generation, including flow matching and few-step generation, informed continuous language models."></a>
+<figcaption>Advances in continuous language models (top) and in the foundations of continuous image and video generation (bottom). Figure 1 from our <a class="paper-link" href="https://www.alphaxiv.org/abs/2611.continuous-diffusion-flow-language-models">survey</a>. For an interactive version, see our <a class="paper-link" href="https://continuous-lm.github.io/">project page</a></figcaption>
+</figure>
+<p>This year, the field has made significant progress in transferring these capabilities from images to sequences of tokens, and we cover both the old and new literature in <a class="paper-link" href="https://www.alphaxiv.org/abs/2611.continuous-diffusion-flow-language-models">our survey on continuous diffusion and flow language models</a>.</p>
+<p>However, for someone coming from image diffusion, how each component transfers to text is not obvious. This inspired us to write our blog post, <a href="https://continuous-lm.github.io/blog/">Beyond the Words: A Continuous View of Language Generation</a>. For each component of image diffusion models, ranging from representation to evaluation, we answer the question: <em>what intuitions transfer cleanly and what can we do about the ones that break?</em></p>
+<p>One of the key differences between images and text is <em>where the progress of denoising is made</em>. Suppose we define a diffusion or flow trajectory between a Gaussian distribution and the distribution of data samples. For images, progress is made relatively linearly, where coarse features are denoised first followed by fine details. For text, in contrast, the progress is made within a narrow time window, where the state of the token remains undecided up to a commitment time where it is resolved to a single token almost immediately.</p>
+<p>We derive an expression for this commitment time $t^*$ in our DBTM paper (<a class="paper-link" href="https://www.alphaxiv.org/abs/2609.15903">Appendix C.2</a>). It depends on the variance of the prior $\sigma^2$, the vocabulary size $V$, and the exponent $a$ on the interpolant schedule:</p>
+$$t^*=1-\Big(1+\sigma\sqrt{2\log V}\Big)^{-1/a}.$$
+<p>The theory is also really elegant since the competition between the correct token and all the other noisy coordinates turns out to be related to the Random Energy Model in statistical physics.<sup class="fn"><a id="note-ref-6" href="#note-6">6</a></sup></p>
+<p>This also has a significant practical implication when deciding where to start applying the anchor loss in DBTM. <em>At what point can I safely ask the model to predict the original token?</em> When we started too early, the model collapsed to generating repetitive tokens. When we started too late, training took longer to converge.</p>
+<figure id="fig-commitment" class="post-figure">
+  <video controls muted playsinline preload="metadata" poster="graphics/dbtm-token-commitment.jpg" src="graphics/dbtm-token-commitment.mp4"></video>
+  <figcaption>The commitment time $t^*$ marks when the probability distribution over tokens concentrates on a single token. Figure 15 from my <a href="https://sophtang.github.io/discrete-beckmann-transport/blog/">blog post</a>.</figcaption>
+</figure>
+<p>Another difference I find particularly interesting is how much the order of generation affects performance. If all the tokens are denoised together, we recover the familiar default noise schedule from image diffusion. If we let one token at a time go from noise to clean, starting on the left, we get something very similar to autoregressive decoding. And in between, we can work on the entire sentence in parallel while letting more difficult tokens take a little longer to figure out.</p>
+<p>Despite the advancements, there remain plenty of open questions that I would love to see a solution to in 2027, many of which we discuss in both our <a class="paper-link" href="https://continuous-lm.github.io/">survey paper</a> and <a href="https://continuous-lm.github.io/blog/">blog post</a>. We also made an <a href="https://continuous-lm.github.io/map/">interactive map of the papers</a> so you can explore the field yourself!</p>
+</section>
+<header class="part" id="biology"><p class="part-label">Part II</p><h2 id="h-biology">Advancing biological discovery with generative models</h2></header>
+<section class="part-body" aria-labelledby="h-biology">
+<p>In <a href="https://alchemybio.substack.com/p/2025-research-in-review">last year’s research in review</a>, I shared a bit about my path from wet-lab research to generative modelling research. Although I’ve arguably moved further from my bioengineering roots this year to explore other modalities, I’m increasingly optimistic about how generative models can advance biological design.</p>
+<p>Earlier this year, we released <a class="paper-link" href="https://www.alphaxiv.org/abs/2605.31296">mRNAutilus</a>, the first generative model I’ve worked on that we validated in the wet lab! For any given protein, there are many different mRNA sequences that encode the same amino acid sequence. And depending on which synonymous codons you choose and which untranslated regions (UTRs) you place on either end of the coding sequence, you can get candidate mRNAs with vastly different half-lives, translation efficiencies, and ultimately different amounts of therapeutic protein expressed in the target cell.</p>
+<p>mRNAutilus uses a discrete diffusion model to jointly generate the coding sequence and both UTRs, and to guide the model towards multiple objectives, we use the familiar Monte Carlo Tree Guidance algorithm introduced in <a class="paper-link" href="https://alphaxiv.org/abs/2412.17780">PepTune</a>.</p>
+<figure id="fig-mrnautilus" class="post-figure post-figure-image">
+  <img src="graphics/mrnautilus.gif" width="2000" height="1491" loading="lazy" alt="Animation of mRNA generation, property prediction, tree search and laboratory measurements">
+  <figcaption><a class="paper-link" href="https://www.alphaxiv.org/abs/2605.31296">mRNAutilus</a> performs multi-objective guidance for joint optimisation of mRNA coding and UTR sequences with wet-lab validation.</figcaption>
+</figure>
+<p>For firefly luciferase, one of the proteins we tested, our zero-shot designs achieved <strong>over 400 times the expression level</strong> of the wild-type sequence.<sup class="fn"><a id="note-ref-7" href="#note-7">7</a></sup> With <a href="https://www.merck.com/news/merck-and-moderna-announce-phase-3-interpath-001-trial-of-intismeran-autogene-plus-keytruda-met-endpoints-of-recurrence-free-survival-rfs-and-distant-metastasis-free-survival-dmfs-in-patient/">an AI-assisted mRNA therapy reaching the end of Phase 3 trials</a> in patients with melanoma, I'm increasingly hopeful that soon we’ll see mRNA designed <em>de novo</em> with generative models reach the same milestone.</p>
+<p>When I think back to how happy I was to generate my first valid peptide, it feels surreal to see an algorithm produce something that works in the wet lab. This year, we also released several works that take first steps in addressing several important problems in biology, from accurate property prediction with <a class="paper-link" href="https://www.nature.com/articles/s41467-026-74167-w">PeptiVerse</a> (published in Nature Communications) to direction-conditioned allosteric design with <a class="paper-link" href="https://www.alphaxiv.org/abs/2605.09810">TD3B</a> (spotlight at ICML 2026).</p>
+<p><em>But how do we generate the one-in-a-million molecules that actually go on to be successful drugs?</em> Even if we've done an amazing job pre-training a generative model that perfectly samples from the distribution of peptides in my dataset, there’s only so much we can discover by searching known regions of chemical space. <em>What if the peptide I’m looking for lies beyond the generable set<sup class="fn"><a id="note-ref-8" href="#note-8">8</a></sup> of my model?</em></p>
+<p>In <a class="paper-link" href="https://www.alphaxiv.org/abs/2606.08802">Active Flow Expansion</a> (presented at NeurIPS 2026), we ask how we can expand the set of designs a flow model can generate with non-negligible probability. We use a verifier to identify valid samples and leverage the model’s learned representations to estimate our <em>epistemic uncertainty</em> about each sample. We then use this uncertainty as the reward for entropy-regularised fine-tuning. In other words, the more uncertain we are about a sample, the more we encourage the model to explore that region of the design space.</p>
+<p>Earlier, I mentioned how we used an LLM to guide a flow model towards a high-level scientific goal in <a class="paper-link" href="https://www.alphaxiv.org/abs/2610.17246">LLM-to-Flow Distillation</a>. But regardless of how convincing the LLM’s reasoning is, the samples still require validation in the wet lab.</p>
+<p>This is why we need <em>sample-efficient scientific exploration</em>. If I only have the budget to test 20 peptides, I’d love to use as much of what we already know about biology as possible in choosing those 20. And if all 20 fail, we need a principled way to choose the next batch of samples to test.</p>
+<p>We discuss this challenge along with many other future prospects in our recent review, <a class="paper-link" href="https://doi.org/10.1016/j.sbi.2026.103428">Probing the Biomolecular Design Space with Generative Modeling</a> (published in Current Opinion in Structural Biology).</p>
+</section>
+<header class="part" id="north-star"><p class="part-label">Part III</p><h2 id="h-north-star">My north star</h2></header>
+<section class="part-body" aria-labelledby="h-north-star">
+<h3 id="research"><span class="sec-num">1</span>What makes research meaningful</h3>
+<p>This past year, I’ve been seeing various essays pop up on what the <em>age of AI</em> means for people in their respective fields of work. Even though not all of them described the field of AI research, it seems we all share similar sentiments that run deeper than just employment anxiety.</p>
+<p>Then, I heard someone describe it as a kind of <em>grief.</em></p>
+<p>Even though nothing can compare to the <em>grief</em> from losing a loved one, this description resonates with me. <em>But who or what are we grieving?</em></p>
+<p>Maybe we’re grieving human creativity, as AI-generated art and writing are removing the <em>human touch</em> that we crave. Maybe we’re grieving a version of ourselves that could think deeply about a question without having the nagging thought of <em>“if AI can brainstorm solutions and iterate faster, why should I spend time thinking?”</em> Or maybe we’re grieving the satisfaction of finally solving a problem (like fixing a bug in our code) that we struggled through fully on our own.</p>
+<p>When I moved from wet-lab bioengineering research to ML research, the biggest shock was the pace. While a wet-lab paper can easily take several years, in ML, there’s a conference deadline every ~3 months. Being in the field for just over 2 years has completely changed how long I feel it <em>should</em> take me to complete a project.</p>
+<p>While the speed can be energising, it comes at a cost. I often think back to my first independent ML research project. The process went something like this:</p>
+<ol>
+<li>I was given a problem to solve. <em>How do we generate de novo peptides optimised for more than one property?</em></li>
+<li>Read a lot of papers…followed by lots of confusion…<em>and finally! some understanding of what a discrete diffusion model is doing.</em></li>
+<li>Came across a paper describing an algorithm called Monte Carlo Tree Search and thought, <em>“hmm…what if we integrated this into discrete diffusion?”</em> Actually, not a bad idea!</li>
+<li>Drafted the idea on Overleaf and sent it to my advisor for review.</li>
+<li>My advisor said, “First, we need a good generative model for peptides.” (At this point, I had never trained a model on a GPU before, let alone on &gt;10 million peptide sequences.)</li>
+<li>Found some good starting code and began trying to train the model. Lots of debugging (basically a cycle of launch run, error, debug, repeat).</li>
+<li>Generated my first valid peptide! I still remember this moment — it felt like a miracle.</li>
+<li>Iterated on experiments and writing until perfection (or until the submission deadline).</li>
+<li>Released <a class="paper-link" href="https://alphaxiv.org/abs/2412.17780">PepTune</a> as a preprint and published it at ICML 2025!</li>
+</ol>
+<p>No accomplishment since then has matched the pride I felt after training that first model, and this was even before working on the actual research idea. AI agents have now automated away several of those once gruelling steps, and with them, I’ve lost much of the satisfaction of seeing an idea come to life.</p>
+<p>I don’t particularly miss debugging my code. But somewhere in the process of trying to figure out why the model wasn’t generating valid peptides, I had to develop a pretty good understanding of how a discrete diffusion model works. And that understanding was what allowed me to start playing around with the generative process itself.</p>
+<p>Fortunately, this year I finally let myself take the time to understand something inside and out, and that was while writing my 220-page tutorial paper, <a class="paper-link" href="https://www.alphaxiv.org/abs/2603.18992">Foundations of Schrödinger Bridges for Generative Modeling</a>.</p>
+<p>For context, by the end of 2025, I had released two papers on Schrödinger bridge matching: <a class="paper-link" href="https://www.alphaxiv.org/abs/2506.09007">BranchedSBM</a> and <a class="paper-link" href="https://www.alphaxiv.org/abs/2511.07406">EntangledSBM</a>. You may ask: <em>why go back and write an entire book on the foundations of Schrödinger bridges?</em> Turns out, the connection between Schrödinger bridges and other classes of generative models like flow matching and diffusion is closer than many think, and I felt it was worth making that connection concrete.</p>
+<p>Suppose you have two distributions and you want to construct a bridge between them that stays as close as possible to some prior dynamics. Finding this <em>optimal</em> bridge is the Schrödinger bridge problem. If we take Brownian motion as our prior and let the noise level go to zero, we recover optimal transport. In this zero-noise limit, the bridge between each pair of matched endpoints becomes a straight line, giving us the paths used in optimal transport flow matching. But this problem also gives us the flexibility to choose more general prior dynamics, such as motion in an energy landscape $U(x)$ or diffusion on a data manifold.</p>
+<figure id="fig-entangled-sbm" class="post-figure">
+  <video controls muted playsinline preload="none" width="3840" height="2160" poster="graphics/entangled-sbm-bridge.jpg" src="graphics/entangled-sbm-bridge.mp4"></video>
+  <figcaption>In <a class="paper-link" href="https://www.alphaxiv.org/abs/2511.07406">Entangled Schrödinger Bridge Matching</a>, we learn a bias force that steers particles toward a target while minimally perturbing their underlying physical dynamics.</figcaption>
+</figure>
+<p><em>But what does it mean for one stochastic process to be “close” to another? How do you compute the KL divergence between two distributions over entire trajectories? And what are the different ways of constructing and parameterising the optimal bridge?</em></p>
+<p>I could give you a whole list of reasons why understanding the theory is useful for developing new generative modelling algorithms, but quite honestly, I wrote the book because I wanted an excuse to read papers without constantly trying to come up with novel ideas, while also being <em>“productive”</em>. Ironically, what drew me to research in the first place was that I genuinely enjoyed reading papers, yet the more research I did, the less time I had to read them purely out of curiosity.</p>
+<p>And I believe that curiosity is something worth holding on to as AI automates an increasing portion of the research process. Two questions I’ve found helpful to ask myself are <em>"what new insights will I gain from this project?"</em> and <em>"if someone were to pick up where I left off with these insights, what would they now know to do differently?"</em></p>
+<p>If I have a meaningful answer to both questions, then the time spent understanding the problem deeply and executing it thoroughly is well worth it, even if the particular algorithm or framework is never widely adopted. After all, it is often the case that the insights we gain from developing a method far outlive the method itself.</p>
+<h3 id="growth"><span class="sec-num">2</span>The path of maximum growth potential</h3>
+<p>Whenever someone asks me what research I want to work on next, I have a really hard time answering because I know my answer will likely change in a few months or even weeks. And that’s one of my favourite parts of research: I can come across a fascinating new topic or question and have the freedom to explore it.</p>
+<p>One thing I’ve learned about myself this year is how much I enjoy being able to follow a question all the way from <em>“does this make sense mathematically?”</em> to <em>“does this work in increasingly difficult and realistic settings?”</em></p>
+<p>If you had asked me a year ago what I wanted to do after graduation, I would have said without a doubt that I wanted to do a PhD. A PhD for me was a way to continue the unstructured pursuit of knowledge that is research. But after a lot of thought,<sup class="fn"><a id="note-ref-9" href="#note-9">9</a></sup> I realised the best way to answer the <em>second question</em><sup class="fn"><a id="note-ref-10" href="#note-10">10</a></sup> is to try out research in industry.</p>
+<p>One of the greatest joys of research for me is venturing into new and unfamiliar domains, which becomes quite clear if you look through the papers I've worked on over the years. I imagine that doing research in industry will challenge many of the intuitions I’ve developed about doing research in academia. And that’s precisely what makes it, for me, the <em>path of maximum growth potential</em>.</p>
+</section>
+<hr class="post-rule">
+<section id="to-2027" aria-labelledby="h-to-2027">
+<h2 id="h-to-2027">To 2027</h2>
+<p>As the future becomes increasingly unpredictable with AI advances, it is easy to question the point of it all. But even if the point is just to think deeply about interesting problems, work with brilliant people, and share ideas with other curious (non-artificial) humans, I think that is more than enough. In 2027, let’s continue to pursue research questions that maximise the insights we would gain in the process of answering them, regardless of what the answer turns out to be. Happy New Year!</p>
+</section>
+<hr class="post-rule">
+<section id="footnotes" class="post-refs" aria-labelledby="footnotes-title">
+<h2 id="footnotes-title">Footnotes</h2>
+<ol class="footnotes"><li id="note-1">I feel very honoured every time someone is curious enough to ask me either of these questions, so thank you to everyone who did! <a class="fn-back" href="#note-ref-1" aria-label="Back to text">↩</a></li><li id="note-2">BeNTo will be returning at ICLR 2027 in SF! <a class="fn-back" href="#note-ref-2" aria-label="Back to text">↩</a></li><li id="note-3">Now accepted at ICLR 2027! See you in SF! <a class="fn-back" href="#note-ref-3" aria-label="Back to text">↩</a></li><li id="note-4">For the full derivation and interactive figures, see <a href="https://sophtang.github.io/discrete-beckmann-transport/blog/">my blog post on DBTM</a>. <a class="fn-back" href="#note-ref-4" aria-label="Back to text">↩</a></li><li id="note-5">Led by my amazing collaborators Riccardo De Santi, Federico Di Gennaro and Angelo Gnazzo. <a class="fn-back" href="#note-ref-5" aria-label="Back to text">↩</a></li><li id="note-6">More on this in my blog post, <a href="https://sophtang.github.io/discrete-beckmann-transport/blog/"><em>How to Train a One-Step Language Model Without a Teacher</em></a>. <a class="fn-back" href="#note-ref-6" aria-label="Back to text">↩</a></li><li id="note-7">You can read more about our work in our <a href="https://alchemybio.substack.com/p/mrna-multi-objective-design">blog post</a>. <a class="fn-back" href="#note-ref-7" aria-label="Back to text">↩</a></li><li id="note-8">The set of designs the model can generate with non-negligible probability. <a class="fn-back" href="#note-ref-8" aria-label="Back to text">↩</a></li><li id="note-9">and a lot of helpful advice from researchers I admire. <a class="fn-back" href="#note-ref-9" aria-label="Back to text">↩</a></li><li id="note-10"><em>“does this work in increasingly difficult and realistic settings?”</em> <a class="fn-back" href="#note-ref-10" aria-label="Back to text">↩</a></li></ol></section>
+</article></main>
+<div class="cite-tip" role="tooltip" hidden></div>
+<dialog id="popup-neurips2026" aria-label="NeurIPS 2026 schedule">
+  <form method="dialog"><button type="submit" aria-label="Close schedule" autofocus>×</button></form>
+  <div class="schedule-scroll" tabindex="0">
+<div id="neurips-timeline">
+  <div class="nt-inner">
+    <img class="nt-title" src="../../assets/img/neurips26/title.svg" alt="NeurIPS 2026 Sydney">
+    <div class="nt-grid"></div>
+    <div class="nt-legend"></div>
+  </div>
+</div>
+  </div>
+</dialog>
+<script src="../../assets/neurips26/schedule.js"></script>
+</body></html>
